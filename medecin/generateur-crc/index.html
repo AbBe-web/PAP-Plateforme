@@ -18,7 +18,7 @@ manifestLink.rel = 'manifest';
 manifestLink.href =
   BASE_PATH === ''
     ? '/manifest.json'
-    : '/PAP-Plateforme/manifest.json';
+    : '/PAP-Plateforme/manifest-dev.json';
 document.head.appendChild(manifestLink);
 </script>
 
@@ -68,7 +68,7 @@ document.head.appendChild(manifestLink);
 .crc-container input:not([type="checkbox"]):not([type="radio"]) {
   transform: none;
 }
-
+    
 .modal {
   position: fixed;
   inset: 0;
@@ -87,8 +87,8 @@ document.head.appendChild(manifestLink);
 .modal.hidden {
   display: none;
 }
-
-
+    
+ 
 .modal-content {
   background: white;
   padding: 24px;
@@ -110,13 +110,13 @@ document.head.appendChild(manifestLink);
   margin: 0;
   color: #1e3a8a;
 }
-
+    
 #infoModalBody {
   overflow-y: auto;
   max-height: 55vh;
   -webkit-overflow-scrolling: touch;
 }
-
+    
 .modal-content input {
   width: 100%;
   padding: 6px;
@@ -127,7 +127,7 @@ document.head.appendChild(manifestLink);
   justify-content: space-between;
   margin-top: 10px;
 }
-
+    
 /* =========================
    Réponses patient importées
 ========================= */
@@ -165,7 +165,7 @@ document.head.appendChild(manifestLink);
 .patient-copy-btn:hover{
   background:#e9e9e9;
 }
-
+    
 .format-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -174,7 +174,7 @@ document.head.appendChild(manifestLink);
 
   width: 100%;
 }
-
+    
 @media (min-width: 769px) {
 
   .tab-btn {
@@ -182,7 +182,7 @@ document.head.appendChild(manifestLink);
   }
 
 }
-
+    
  /* ===== Onglets (comme version stable NON DEV) ===== */
 
 .tab-btn {
@@ -214,8 +214,8 @@ document.head.appendChild(manifestLink);
   background: var(--primary-color);
   color: white;
   border-color: var(--primary-color);
-}
-
+}   
+    
 /* Hover PC */
 .tab-btn:hover {
   background-color: rgba(37, 99, 235, 0.08);
@@ -304,7 +304,7 @@ button {
   font-size: 0.85rem;
   border-radius: 6px;
 }
-
+    
 .patient-tool {
   margin-top: 12px;
   margin-bottom: 12px; /* espace entre les 2 blocs */
@@ -313,11 +313,11 @@ button {
   background: #fafafa;
   padding: 8px 12px;
 }
-
+    
 .patient-tool:last-of-type {
   margin-bottom: 30px;
 }
-
+    
 .patient-tool summary {
   cursor: pointer;
   font-weight: 600;
@@ -349,7 +349,7 @@ button {
 .patient-qr {
   margin-top: 10px;
   text-align: center;
-}
+}   
 
 /* =========================
    CHECKBOX / RADIO = 1 PAR LIGNE
@@ -391,7 +391,7 @@ button {
   max-width: 180px;
   margin-top: 10px;
 }
-
+    
 label:has(input[type="checkbox"]),
 label:has(input[type="radio"]){
   display:inline-flex;
@@ -411,14 +411,14 @@ label:has(input[type="checkbox"]) .info-icon,
 label:has(input[type="radio"]) .info-icon{
   display:inline-flex;
 }
-
+    
  .has-missing {
   outline: 2px solid #f59e0b;
   border-radius: 6px;
   background: #fff7ed;
   transition: all 0.2s ease;
-}
-
+}   
+    
 .info-trigger{
   position:relative;
   display:inline-block;
@@ -506,13 +506,13 @@ label:has(input[type="radio"]) .info-icon{
   display:block;
   line-height:1.35;
 }
-
+        
 /* rapproche uniquement les "i" dans les blocs générés */
 .crc-page #pathoHelpContainer .info-icon{
   margin-left:2px;
   margin-right:0;
 }
-
+        
 .form-group label:has(.patho) input[type="checkbox"]{
   margin:0 6px 0 0;
   vertical-align:middle;
@@ -580,13 +580,13 @@ label:has(input[type="radio"]) .info-icon{
   font-size: 14.5px;
   font-weight: 600;
 }
-
+        
 .precaution-highlight-wrapper{
   display:contents;
 }
-
+        
 </style>
-
+    
     <script src="https://unpkg.com/html5-qrcode"></script>
     <script src="https://cdn.jsdelivr.net/npm/lz-string@1.4.4/libs/lz-string.min.js"></script>
  </head>
@@ -596,7 +596,7 @@ label:has(input[type="radio"]) .info-icon{
             Outil réalisé par <a href="mailto:antoine.bosquet@aphp.fr?subject=Demande d'information - Générateur de CRC / Aide à la prescription d'activité physique">Antoine Bosquet</a> et hébergé sur Github. Les données saisies restent sur votre appareil et ne sont pas conservées (hors impression volontaire). <a href="https://abbe-web.github.io/Compte-Rendu-Consultation-PAP/politique-confidentialite.html" target="_blank" rel="noopener noreferrer">Consulter la politique de confidentialité</a> |
             <a href="https://www.cnil.fr/fr/les-droits-pour-maitriser-vos-donnees-personnelles" target="_blank" rel="noopener noreferrer">Vos droits (CNIL)</a> Logiciel libre sous licence GNU GPL v3.
         </div>
-
+    
 <div id="iosBrowserWarning" class="ios-warning hidden">
 
 ℹ️ Information iOS<br><br>
@@ -608,7 +608,7 @@ label:has(input[type="radio"]) .info-icon{
 • le nom peut être différent (≠ de CRC Pro)<br><br>
 
 👉 Pour une installation optimale :<br>
-ouvrez cette page dans <strong>Safari</strong> puis cliquez sur
+ouvrez cette page dans <strong>Safari</strong> puis cliquez sur 
 <strong>Partager</strong> → <strong>Sur l’écran d’accueil</strong>.<br><br>
 
 <div style="display:flex; gap:10px; margin-top:10px;">
@@ -622,7 +622,7 @@ ouvrez cette page dans <strong>Safari</strong> puis cliquez sur
 </div>
 
 </div>
-
+    
 <h2 style="margin-top:40px; margin-bottom:14px; font-size:1.6rem; font-weight:700;">👤 Avant la consultation</h2>
 
 <details class="patient-tool">
@@ -677,6 +677,34 @@ ouvrez cette page dans <strong>Safari</strong> puis cliquez sur
 Vous pouvez importer les données issues du questionnaire patient
 afin de préremplir certains champs du formulaire.
 </p>
+
+<div class="pap-consultation-mode-panel">
+  <div class="pap-consultation-mode-label">Choisir le mode de consultation</div>
+
+  <div class="pap-consultation-mode-toggle" aria-label="Choix du mode de consultation">
+    <button
+      type="button"
+      id="papFullModeBtn"
+      class="pap-mode-btn pap-mode-btn-active"
+      aria-pressed="true"
+    >
+      Consultation complète
+    </button>
+
+    <button
+      type="button"
+      id="papQuickModeBtn"
+      class="pap-mode-btn"
+      aria-pressed="false"
+    >
+      Consultation rapide
+    </button>
+  </div>
+
+  <div id="papQuickModeNotice" class="pap-quick-mode-notice hidden">
+    Mode rapide : pour une consultation courte en situation simple. En cas de doute, repasser en consultation complète ; le médecin reste décisionnaire final.
+  </div>
+</div>
 
 <div style="margin-bottom:12px;">
 
@@ -942,7 +970,7 @@ Veuillez vérifier et compléter les informations avant de générer le compte-r
   ></div>
 
 </div>
-
+    
   <!-- Grossesse (conditionnelle) -->
   <div id="grossesse_container" style="display:none; margin-bottom:10px;">
 
@@ -954,8 +982,8 @@ Veuillez vérifier et compléter les informations avant de générer le compte-r
     <div id="grossesse_block" style="display:none; margin-left:15px;">
 
      <label>
-  <input
-    type="checkbox"
+  <input 
+    type="checkbox" 
     id="grossesse_comorbidite_checkbox"
     name="grossesse_comorbidite"
   >
@@ -963,8 +991,8 @@ Veuillez vérifier et compléter les informations avant de générer le compte-r
 </label>
 
 <label>
-  <input
-    type="checkbox"
+  <input 
+    type="checkbox" 
     id="grossesse_complication_checkbox"
     name="grossesse_complication"
   >
@@ -1011,7 +1039,7 @@ Veuillez vérifier et compléter les informations avant de générer le compte-r
   ">
     ⚠️ Situation nécessitant une prise en charge médicale préalable.
   </div>
-
+    
 <div
   id="highlight_ci_ap"
   class="precaution-highlight-wrapper"
@@ -1055,7 +1083,7 @@ Veuillez vérifier et compléter les informations avant de générer le compte-r
 </label>
 
 </div>
-
+    
   <!-- ATCD CV -->
 <label>
   <input type="checkbox" name="atcd_cv">
@@ -1079,7 +1107,7 @@ Veuillez vérifier et compléter les informations avant de générer le compte-r
   <input type="checkbox" id="cancer_suivi_checkbox">
   Suivi actuel pour un cancer
 </label>
-
+    
   <!-- BPCO -->
   <label>
 <input type="checkbox" id="respiratoire_chronique_checkbox">
@@ -1155,10 +1183,10 @@ Maladie respiratoire chronique
   onclick="event.preventDefault(); event.stopPropagation(); showBiologieInfo();"
 >
   i
-</span>
+</span>   
 </label>
 </div>
-
+        
     <div class="form-group">
 
 <!-- ========================= -->
@@ -1266,6 +1294,28 @@ Ictus amnésique 2018s">
 
 </div>
 
+<button
+  type="button"
+  id="papQuickTreatmentsToggle"
+  class="pap-quick-optional-toggle"
+  aria-expanded="false"
+  aria-controls="papQuickTreatmentsDetail"
+>
+  ▸ Compléter les traitements
+</button>
+
+<span
+  id="papQuickTreatmentsSummary"
+  class="pap-quick-status-summary hidden"
+>
+  renseignés
+</span>
+
+<div
+  id="papQuickTreatmentsDetail"
+  class="pap-quick-hide pap-quick-optional-detail"
+>
+
 <div style="margin:10px 0 6px 0; font-weight:600;">
   <strong>Traitement actuel</strong>
 </div>
@@ -1283,6 +1333,8 @@ Metformine 850 mg x2/j
 Bisoprolol 2,5 mg/j
 Apixaban 5 mg x2/j">
 </textarea>
+
+</div>
 
 <h2>
   3/ Évaluation du RCV (tableau 3) :
@@ -1310,128 +1362,135 @@ Apixaban 5 mg x2/j">
   </label>
 
 </div>
+        
+<div class="form-group">
+<div class="pap-quick-section-heading">
+  <h2>4/ Évaluation de l’activité physique</h2>
 
-            <div class="form-group">
-                <h2>4/ Évaluation de l’Activité Physique (niveau actuel et visé, motivation)</h2>
-                <div class="sub-group">
-<h3 id="niveau-actuel-title">
-  Niveau actuel (mesuré par GPAQ ou Marshall) :
-</h3>
-
-<div style="margin-bottom:10px;">
-  <label><input type="radio" name="questionnaire" value="GPAQ"> GPAQ</label>
-  <label><input type="radio" name="questionnaire" value="Marshall"> Marshall</label>
+  <button
+    type="button"
+    id="papQuickApDetailsToggle"
+    class="pap-quick-optional-toggle pap-quick-inline-toggle"
+    aria-expanded="false"
+  >
+    ▸ Compléter
+  </button>
 </div>
 
-<div id="niveau-container" style="display: flex; align-items: center; gap:25px; flex-wrap: wrap;">
+  <div class="sub-group pap-ap-sedentarite-block">
+    <h3>Statut de sédentarité</h3>
 
-<label>
-<input id="niveau_tres_actif" type="radio" name="niveau_actuel" value="tres_actif"> Très actif
-</label>
-
-<label>
-<input id="niveau_actif" type="radio" name="niveau_actuel" value="actif"> Actif
-</label>
-
-<label>
-<input id="niveau_moyen" type="radio" name="niveau_actuel" value="moyennement_actif"> Moyennement actif
-</label>
-
-<label>
-<input id="niveau_inactif" type="radio" name="niveau_actuel" value="inactif"> Insuffisamment actif
-</label>
-
-</div>
-
-
-<div id="actif-subgroup" class="hidden">
-
-<label>
-<input type="radio" name="actif_depuis" value="plus_6_mois">
-Oui, depuis plus de 6 mois
-</label>
-
-<label>
-<input type="radio" name="actif_depuis" value="moins_6_mois">
-Non, depuis moins de 6 mois
-</label>
-
-</div>
-
-
-<div id="inactif-subgroup" class="hidden">
-
-<label>
-<input type="radio" name="ap_envisagee" value="oui">
-AP envisagée dans les 30 jours
-</label>
-
-<label>
-<input type="radio" name="ap_envisagee" value="non">
-Pas d’AP envisagée dans les 30 jours
-</label>
-
-</div>
-
-<div id="sixmois-subgroup" class="hidden">
-
-<label>
-<input type="radio" name="ap_6_mois" value="oui">
-AP envisagée dans les 6 mois
-</label>
-
-<label>
-<input type="radio" name="ap_6_mois" value="non">
-Pas d’AP envisagée dans les 6 mois
-</label>
-
-</div>
-
-<label>
-  Nombre de pas par jour sur le dernier mois :
-  <input type="number" name="nombre_pas" placeholder="Ex : 7500">
-</label>
-
-<div>
-    <label>
+    <div>
+      <label>
         <input type="radio" name="sedentaire" value="sedentaire">
         Sédentaire
-    </label>
+      </label>
 
-    <label>
+      <label>
         <input type="radio" name="sedentaire" value="non_sedentaire">
         Non sédentaire
-    </label>
+      </label>
 
-    <label>
+      <label>
         <input type="radio" name="sedentaire" value="non_recherche">
-        Statut de sédentarité non recherché
-    </label>
-</div>
-<label>
-  Nombre moyen d’heures assises par jour :
-  <input type="number" name="heures_assises" placeholder="Ex : 8">
-</label>
+        Statut non recherché
+      </label>
+    </div>
 
+<label class="pap-quick-hide pap-quick-ap-detail">
+        Nombre moyen d’heures assises par jour :
+        <input type="number" name="heures_assises" placeholder="Ex : 8">
+      </label>
+    </div>
 
+    <div class="sub-group pap-ap-current-block">
+      <h3 id="niveau-actuel-title">
+        Niveau actuel d’activité physique
+      </h3>
 
-                </div>
+      <div class="pap-quick-hide pap-quick-ap-detail" style="margin-bottom:10px;">
+        <label><input type="radio" name="questionnaire" value="GPAQ"> GPAQ</label>
+        <label><input type="radio" name="questionnaire" value="Marshall"> Marshall</label>
+      </div>
 
-                <div class="sub-group">
-                    <h3>Niveau visé (intensité) :
-                    <span
-  class="info-icon"
-  onclick="event.preventDefault(); event.stopPropagation(); showIntensiteInfo();"
->
-  i
-</span>
-</h3>
-<div id="niveau-vise-container" class="inline-radio-group">
-  <label><input type="radio" name="niveau_vise" value="faible"> Faible</label>
-  <label><input type="radio" name="niveau_vise" value="modere"> Modéré</label>
-  <label><input type="radio" name="niveau_vise" value="eleve"> Élevé</label>
-</div>
- </div>
+      <div id="niveau-container" style="display: flex; align-items: center; gap:25px; flex-wrap: wrap;">
+        <label>
+          <input id="niveau_tres_actif" type="radio" name="niveau_actuel" value="tres_actif"> Très actif
+        </label>
+
+        <label>
+          <input id="niveau_actif" type="radio" name="niveau_actuel" value="actif"> Actif
+        </label>
+
+        <label>
+          <input id="niveau_moyen" type="radio" name="niveau_actuel" value="moyennement_actif"> Moyennement actif
+        </label>
+
+        <label>
+          <input id="niveau_inactif" type="radio" name="niveau_actuel" value="inactif"> Insuffisamment actif
+        </label>
+      </div>
+
+      <div id="actif-subgroup" class="hidden">
+        <label>
+          <input type="radio" name="actif_depuis" value="plus_6_mois">
+          Oui, depuis plus de 6 mois
+        </label>
+
+        <label>
+          <input type="radio" name="actif_depuis" value="moins_6_mois">
+          Non, depuis moins de 6 mois
+        </label>
+      </div>
+
+      <div id="inactif-subgroup" class="hidden">
+        <label>
+          <input type="radio" name="ap_envisagee" value="oui">
+          AP envisagée dans les 30 jours
+        </label>
+
+        <label>
+          <input type="radio" name="ap_envisagee" value="non">
+          Pas d’AP envisagée dans les 30 jours
+        </label>
+      </div>
+
+      <div id="sixmois-subgroup" class="hidden">
+        <label>
+          <input type="radio" name="ap_6_mois" value="oui">
+          AP envisagée dans les 6 mois
+        </label>
+
+        <label>
+          <input type="radio" name="ap_6_mois" value="non">
+          Pas d’AP envisagée dans les 6 mois
+        </label>
+      </div>
+
+<label class="pap-quick-hide pap-quick-ap-detail">
+        Nombre de pas par jour sur le dernier mois :
+        <input type="number" name="nombre_pas" placeholder="Ex : 7500">
+       </label>
+    </div>
+
+    <div class="sub-group pap-ap-target-block">
+      <h3>
+        Intensité visée
+        <span
+          class="info-icon"
+          onclick="event.preventDefault(); event.stopPropagation(); showIntensiteInfo();"
+        >
+          i
+        </span>
+      </h3>
+
+      <div id="niveau-vise-container" class="inline-radio-group">
+        <label><input type="radio" name="niveau_vise" value="faible"> Faible</label>
+        <label><input type="radio" name="niveau_vise" value="modere"> Modéré</label>
+        <label><input type="radio" name="niveau_vise" value="eleve"> Élevé</label>
+      </div>
+    </div>
+  </div>
 
 <style>
   #physicalTestsBlock input[type="text"],
@@ -1458,41 +1517,38 @@ Pas d’AP envisagée dans les 6 mois
   }
 </style>
 
- <div
+<div class="pap-physical-tests-heading">
+
+  <h3>Tests physiques / condition physique</h3>
+
+  <span
+  id="physicalTestsStatusSummary"
+  class="pap-physical-tests-status-summary hidden"
+></span>
+
+  <button
+    type="button"
+    id="physicalTestsToggleButton"
+    class="pap-physical-tests-toggle"
+    aria-expanded="false"
+  >
+    ▸ Compléter
+  </button>
+
+</div>
+
+<div
   id="physicalTestsBlock"
-  class="clinical-panel clinical-panel-input"
+  class="pap-physical-tests-block"
 >
 
-  <label
-    style="
-      display:flex !important;
-      align-items:center;
-      gap:8px;
-      cursor:pointer;
-      margin:0;
-    "
+  <input
+    type="checkbox"
+    id="physical_tests_enabled"
+    class="pap-physical-tests-enabled-input"
+    tabindex="-1"
+    aria-hidden="true"
   >
-    <input
-      type="checkbox"
-      id="physical_tests_enabled"
-      style="margin:0;"
-    >
-
-    <span style="font-weight:700;">
-      Tests physiques / condition physique
-    </span>
-
-    <span
-      id="physical_tests_summary"
-      style="
-        color:#64748b;
-        font-size:0.86rem;
-        font-weight:400;
-      "
-    >
-      non renseignés · Ajouter / modifier
-    </span>
-  </label>
 
  <div
   id="physical_tests_panel"
@@ -2238,7 +2294,31 @@ Pas d’AP envisagée dans les 6 mois
 </div>
 
 <div class="form-group">
-    <h2>5/ Évaluation motivationnelle (complément) :</h2>
+
+<div class="pap-quick-section-heading">
+  <h2>5/ Évaluation motivationnelle</h2>
+
+   <span
+    id="papQuickMotivationSummary"
+    class="pap-quick-status-summary hidden"
+  >
+    complément renseigné
+  </span>
+
+  <button
+    type="button"
+    id="papQuickMotivationToggle"
+    class="pap-quick-optional-toggle pap-quick-inline-toggle"
+    aria-expanded="false"
+  >
+    ▸ Compléter
+  </button>
+</div>
+
+<div
+  id="papQuickMotivationDetail"
+  class="pap-quick-hide pap-quick-optional-detail"
+>
         <div class="sub-group">
         <h3 class="black-text">La personne présente les <u>leviers</u> suivants :</h3>
         <textarea name="leviers"></textarea>
@@ -2247,23 +2327,23 @@ Pas d’AP envisagée dans les 6 mois
         <h3 class="black-text">La personne adressée présente les <u>freins</u> suivants :</h3>
         <textarea name="freins"></textarea>
     </div>
-
+    
    <div class="sub-group">
 
 <h3 class="black-text">Importance accordée à l’AP de 0 à 10 :</h3>
 
 <input type="number" name="importance_ap" min="0" max="10">
 
-<div id="importance_patient_block" class="patient-comment-block" style="display:none;">
+<div id="importance_patient_block" class="patient-comment-block">
 
   <div class="patient-comment-label">
-  🛈 Réponse du patient (questionnaire)
+    Raisons évoquées pour cette cotation :
   </div>
 
   <textarea
-  id="importance_patient_comment"
-  class="patient-comment-text"
-  readonly></textarea>
+    id="importance_patient_comment"
+    class="patient-comment-text"
+  ></textarea>
 
   <button
   type="button"
@@ -2283,16 +2363,16 @@ Pas d’AP envisagée dans les 6 mois
 
 <input type="number" name="confiance_ap" min="0" max="10">
 
-<div id="confiance_patient_block" class="patient-comment-block" style="display:none;">
+<div id="confiance_patient_block" class="patient-comment-block">
 
   <div class="patient-comment-label">
-  🛈 Réponse du patient (questionnaire)
+    Raisons évoquées pour cette cotation :
   </div>
 
   <textarea
-  id="confiance_patient_comment"
-  class="patient-comment-text"
-  readonly></textarea>
+    id="confiance_patient_comment"
+    class="patient-comment-text"
+  ></textarea>
 
   <button
   type="button"
@@ -2300,6 +2380,8 @@ Pas d’AP envisagée dans les 6 mois
   onclick="copyPatientComment('confiance_patient_comment')">
   copier
   </button>
+
+</div>
 
 </div>
 
@@ -2323,7 +2405,7 @@ Pas d’AP envisagée dans les 6 mois
 </div>
 
 </div>
-
+    
 <div class="form-group">
     <h2>6/ Une consultation Médicale d’AP est préconisée :</h2>
     <label><input type="radio" name="consultation_ap" value="oui"> Oui</label>
@@ -2339,23 +2421,7 @@ Pas d’AP envisagée dans les 6 mois
 </div>
 
 <div class="form-group">
-
-<div id="pathoRulesBlock" style="
-  margin:20px 0;
-  padding:12px;
-  border:1px solid #e5e7eb;
-  border-radius:10px;
-  background:#fefce8;
-">
-
-  <strong>⚙️ Pathologies : repères pour l'activité physique</strong>
-
-  <div id="pathoRulesContainer" style="margin-top:10px; font-size:0.9rem;">
-    Aucune pathologie sélectionnée.
-  </div>
-
-</div>
-
+    
 <details
   id="resourceSelectionBlock"
   style="
@@ -2610,7 +2676,7 @@ Aucune</label>
       <button type="button" class="body-dot spine-cervical" data-target="cervical" aria-label="Cervical"></button>
       <button type="button" class="body-dot spine-dorsal" data-target="dorsal" aria-label="Dorsal"></button>
       <button type="button" class="body-dot spine-lumbar" data-target="lombaire" aria-label="Lombaire"></button>
-
+     
     </div>
   </div>
 
@@ -2726,11 +2792,27 @@ placeholder="Préciser..."
 <div class="form-group">
 <h2>10/ Prescription</h2>
 
+<div id="pathoRulesBlock" style="
+  margin:20px 0;
+  padding:12px;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  background:#fefce8;
+">
+
+  <strong>⚙️ Repères de prescription selon les pathologies</strong>
+
+  <div id="pathoRulesContainer" style="margin-top:10px; font-size:0.9rem;">
+    Aucune pathologie sélectionnée.
+  </div>
+
+</div>
+
 <div style="margin-bottom:18px;">
 
 <div
   id="medicationApaBlock"
-  class="hidden"
+  class="hidden pap-quick-secondary"
   style="
     margin:14px 0 18px 0;
     padding:12px;
@@ -2994,7 +3076,7 @@ Prescription d’activité physique
          min="0"
          max="9"
          style="width:55px; font-size:inherit;">
-
+     
   <span style="font-size:inherit;">
     fois/semaine
   </span>
@@ -3541,7 +3623,7 @@ Ressources / fiches AP
   <h2>11/ Date du courrier (facultatif, si laissée vide = aujourd'hui) :</h2>
   <input type="date" name="date_courrier">
             </div>
-
+    
 </form>
 
 <div class="action-buttons">
@@ -3567,7 +3649,7 @@ Ressources / fiches AP
   </button>
 
 </div>
-
+    
     <div id="reportOutput" class="hidden">
 
   <!-- Contenu rendu -->
@@ -3609,7 +3691,7 @@ Ressources / fiches AP
 <button type="button" class="tab-btn" data-mode="ordonnance">Ordonnance AP simple</button>
 <button type="button" class="tab-btn" data-mode="apa">Certificat de NCI / Ordonnance APA</button>
 </div>
-
+ 
 
 <details id="physicianIdentityBlock" class="document-settings">
  <summary class="physician-summary">
@@ -3693,11 +3775,11 @@ Ressources / fiches AP
 </button>
 <button type="button" id="downloadPdf" class="btn hidden">Télécharger PDF</button>
   </div>
-
+ 
   <div id="resetSection" class="hidden" style="margin-top:12px; text-align:center;">
-<button
-  type="button"
-  id="resetConsultationBtn"
+<button 
+  type="button" 
+  id="resetConsultationBtn" 
   class="btn secondary-btn"
   style="width:100%;">
     Nouvelle consultation
@@ -3718,7 +3800,7 @@ Ressources / fiches AP
 <script src="../../core/clinical-context/computeClinicalContext.js"></script>
 
 <script>
-
+    
 /* =====================================
 1. VARIABLES GLOBALES ==================
 ===================================== */
@@ -3836,7 +3918,7 @@ crc_default: [
   "arrêter l’effort si douleur thoracique, malaise ou essoufflement inhabituel",
   "bouger régulièrement chaque semaine plutôt qu’efforts intenses occasionnels"
 ]},
-
+    
 aomi: {
   titre: "AOMI / Artériopathie oblitérante des membres inférieurs",
 
@@ -4034,7 +4116,7 @@ obesite: {
     "chaque pas en plus est bénéfique"
   ]
 },
-
+    
 icc: {
   titre: "Insuffisance cardiaque chronique",
 
@@ -4127,7 +4209,7 @@ bpco: {
     "éviter de rester trop longtemps inactif"
   ]
 },
-
+    
 asthme: {
   titre: "Asthme",
 
@@ -4179,7 +4261,7 @@ asthme: {
     "Avoir son inhalateur avec soi et savoir quoi faire en cas de crise"
   ]
 },
-
+    
     avc: {
   titre: "Accident vasculaire cérébral",
 
@@ -4279,7 +4361,7 @@ parkinson: {
     "Même de courtes séances sont utiles"
   ]
 },
-
+    
 sep: {
   titre: "Sclérose en plaques",
 
@@ -4321,7 +4403,7 @@ sep: {
     "Privilégiez un environnement frais"
   ]
 },
-
+    
 arthrose: {
   titre: "Arthrose périphérique",
 
@@ -4368,7 +4450,7 @@ arthrose: {
     "Contrôle du poids utile pour les articulations des MI"
   ]
 },
-
+    
 lombalgie: {
   titre: "Lombalgie chronique",
 
@@ -4474,7 +4556,7 @@ spa: {
 
   adaptations: [
     "Dépister/traiter comorbidités, surtout CV (<a href='https://ard.bmj.com/content/annrheumdis/early/2016/10/03/annrheumdis-2016-209775.full.pdf' target='_blank' rel='noopener noreferrer' style='display:inline;color:inherit;text-decoration:underline;'>RCV&nbsp;x1.5&nbsp;si&nbsp;SPA</a>)",
-
+    
 "Adapter AP selon <a href='http://medicalcul.free.fr/basdai.html' target='_blank' rel='noopener noreferrer' style='display:inline;color:inherit;text-decoration:underline;'>BASDAI</a> + <a href='http://medicalcul.free.fr/basfi.html' target='_blank' rel='noopener noreferrer' style='display:inline;color:inherit;text-decoration:underline;'>BASFI</a> : kiné ± APA si maladie active (BASDAI ↑), sinon APA (inactivité/comorbidités/déconditionnement) ou sport santé",
 
     "Privilégier exercices simples et intégrables à la vie quotidienne",
@@ -4549,7 +4631,7 @@ depression: {
     "Bouger peut améliorer l’humeur, l’anxiété et le sommeil"
   ]
 },
-
+    
 schizophrenie: {
   titre: "Troubles schizophréniques",
 
@@ -4589,7 +4671,7 @@ schizophrenie: {
     "Bouger peut aider à réduire fatigue et stress",
   ]
 },
-
+    
 cancer: {
   titre: "Cancer (pendant ou après traitement)",
 
@@ -4721,7 +4803,7 @@ pa_chute: {
 
   situations: [
    "Repérage : 3 questions <button type='button' class='info-trigger info-hitbox' data-info='3Q : 1/Êtes-vous tombé au cours des 12 derniers mois ? 2/Vous sentez-vous instable en vous mettant debout ou en marchant ? 3/Avez-vous peur de tomber ?'><span class='info-icon'>i</span></button> + STEADI <button type='button' class='info-trigger info-hitbox' data-info='1/ Avez-vous besoin de vous appuyer sur les accoudoirs pour vous relever d’un fauteuil ? 2/ Difficultés à monter sur les trottoirs ? 3/ Besoin de se dépêcher pour aller aux toilettes ? 4/ Prenez-vous des médicaments hypnotiques ou antidépresseurs ? 5/ Êtes-vous triste ? 6/ Avez-vous des troubles de sensibilité au niveau des pieds ?'><span class='info-icon'>i</span></button>",
-
+    
     "SI chute → rechercher gravité (grave si ≥ 1 : blessure avec avis médical, ≥2 chutes/an, station au sol >1 h, cause inexpliquée, fragilité <button type='button' class='info-trigger info-hitbox' data-info='FRIED ≥3/5 : perte de poids >4.5 kg ou 5%, fatigue, vitesse marche <0.8 m/s, baisse force (5 levers chaise >15 sec ou préhension <27 kg homme / <16 kg femme), baisse niveau activité physique'><span class='info-icon'>i</span></button>)",
 
     "SI PAS de chute grave ET ≥1 réponse positive 3Q <button type='button' class='info-trigger info-hitbox' data-info='1/Êtes-vous tombé au cours des 12 derniers mois ? 2/Vous sentez-vous instable en vous mettant debout ou en marchant ? 3/Avez-vous peur de tomber ?'><span class='info-icon'>i</span></button> ou STEADI ≥1 <button type='button' class='info-trigger info-hitbox' data-info='1/Besoin accoudoirs pour se relever, 2/difficultés pour monter les trottoirs, 3/urgence pour aller aux toilettes, 4/hypnotiques/antidépresseurs, 5/sentiment de tristesse, 6/troubles sensitifs des pieds'><span class='info-icon'>i</span></button> : recherche troubles équilibre/marche par TUG <button type='button' class='info-trigger info-hitbox' data-info='Timed Up and Go pathologique si >15 sec'><span class='info-icon'>i</span></button> + vitesse marche <button type='button' class='info-trigger info-hitbox' data-info='Pathologique si <0.8 m/s = 4 m en + de 5 sec'><span class='info-icon'>i</span></button>",
@@ -4769,7 +4851,7 @@ grossesse: {
     "Intégrer renforcement dos, hanches, membres inférieurs et plancher pelvien",
     "Favoriser activités à faible impact : marche, vélo stationnaire, natation, aquagym",
     "Hydratation régulière, vêtements amples adaptés, pauses fréquentes",
-
+    
     "Prudence sports à impact <button type='button' class='info-trigger info-hitbox' data-info='Course à pied, trampoline, tennis, activités avec sauts'><span class='info-icon'>i</span></button>",
 
     "Éviter sports à risque de chute <button type='button' class='info-trigger info-hitbox' data-info='Ski alpin, équitation...'><span class='info-icon'>i</span></button>, sports traumatiques <button type='button' class='info-trigger info-hitbox' data-info='Arts martiaux, sports collectifs'><span class='info-icon'>i</span></button> et plongée sous-marine",
@@ -4808,7 +4890,7 @@ grossesse: {
     "Marche, natation, vélo stationnaire sont souvent de bons choix",
     "Chaque mouvement compte, même en petites durées"
   ]
-},
+}, 
 
 post_partum: {
   titre: "Post-partum",
@@ -4851,9 +4933,9 @@ post_partum: {
 },
 };
 
-
+    
 const DEBUG = false;
-const APP_VERSION = "v0.4";
+const APP_VERSION = "v0.5";
 
 const DEFAULT_PHYSICIAN_IDENTITY = {
   lastName: "",
@@ -5081,7 +5163,7 @@ document.addEventListener("pointerup", function(e) {
   }
 
 });
-
+    
 let isImporting = false;
 let isProgrammaticUpdate = false;
 
@@ -5095,7 +5177,7 @@ let savedScrollPosition = 0;
 let identityAction = null;
 
 let qrScanner = null;
-let qrAlreadyRead = false;
+let qrAlreadyRead = false;    
 
 function handleFormModification() {
 
@@ -5110,15 +5192,15 @@ function handleFormModification() {
   }
 
   consultationState.reportDirty = true;
-
+    
 const warning = document.getElementById("crcDirtyWarning");
 
 if (warning) {
   warning.classList.remove("hidden");
 }
-
+    
 }
-
+    
 /* =====================================
 2.   ===== FONCTIONS UTILITAIRES =========
 ===================================== */
@@ -5319,20 +5401,36 @@ function updateMedicationApaPanel() {
   const detectedIds =
     detected.map(item => item.id);
 
- if (rawText.trim()) {
+ const isQuickMode =
+  document.body.classList.contains("pap-quick-mode");
 
+if (!rawText.trim() && isQuickMode) {
+  memo.textContent = "";
+  content.innerHTML = "";
+  block.classList.add("hidden");
+  return;
+}
+
+block.classList.remove("hidden");
+
+if (!rawText.trim()) {
+  memo.textContent =
+    "aucun traitement renseigné.";
+} else {
   memo.textContent =
     rawText
       .split("\n")
       .map(line => line.trim())
       .filter(Boolean)
       .join(", ");
-
-} else {
-
-  memo.textContent =
-    "aucun traitement renseigné.";
 }
+
+memo.textContent =
+  rawText
+    .split("\n")
+    .map(line => line.trim())
+    .filter(Boolean)
+    .join(", ");
 
   if (!registry.length) {
 
@@ -5553,23 +5651,27 @@ if (selectedPathos.length === 0) {
     if (!data) return;
 
     html += `
-   <details style="margin-bottom:15px;border-left:4px solid #6366f1;background:#f8fafc;border-radius:8px;padding:10px;" open>
+   <details
+  class="pap-patho-rule-details"
+  style="margin-bottom:15px;border-left:4px solid #6366f1;background:#f8fafc;border-radius:8px;padding:10px;"
+  ${document.body.classList.contains("pap-quick-mode") ? "" : "open"}
+>
 
-<summary style="
+<summary class="pap-patho-rule-summary" style="
   cursor:pointer;
   font-weight:700;
   font-size:1.08em;
   color:#312e81;
   padding:4px 0;
 ">
-  📌 ${data.titre}
+  ${data.titre}
 </summary>
 
 <div style="margin-top:10px;">
 
          <strong>🔎 Situations particulières</strong><br>
         ${data.situations?.map(s => `• ${s}`).join("<br>") || ""}<br><br>
-
+        
         <strong>🔧 Adaptations prescription</strong><br>
        ${data.adaptations?.map(a => `• ${a}`).join("<br>") || ""}<br><br>
 
@@ -5653,22 +5755,49 @@ container.innerHTML += `
     </a>
   </div>
 `;
-
+    
 initCRCModeToggle();
 updateResourceSelection();
 }
 
 const resourceSelectionState = new Map();
 
+const patientResourcePathologyAliases = {
+  pr: "polyarthrite",
+  spa: "spondylarthrite",
+  pa_maintien: "personne_agee",
+  pa_chute: "personne_agee",
+  post_partum: "postpartum"
+};
+
+function normalizePatientResourcePathologyId(pathologyId) {
+  return patientResourcePathologyAliases[pathologyId] || pathologyId;
+}
+
+function expandPatientResourcePathologyIds(pathologyIds) {
+  return new Set(
+    pathologyIds.flatMap(pathologyId => {
+      const normalizedId =
+        normalizePatientResourcePathologyId(pathologyId);
+
+      return normalizedId === pathologyId
+        ? [pathologyId]
+        : [pathologyId, normalizedId];
+    })
+  );
+}
+
 function getAvailablePatientResources() {
 
   const selectedPathologies =
-    Array.from(
-      document.querySelectorAll(".patho:checked")
-    ).map(pathology => pathology.value);
+    expandPatientResourcePathologyIds(
+      Array.from(
+        document.querySelectorAll(".patho:checked")
+      ).map(pathology => pathology.value)
+    );
 
   if (
-    selectedPathologies.length === 0 ||
+    selectedPathologies.size === 0 ||
     !Array.isArray(window.RESOURCE_REGISTRY)
   ) {
     return [];
@@ -5681,11 +5810,7 @@ function getAvailablePatientResources() {
         return false;
       }
 
-      if (
-        !resource.contextsAllowed?.includes(
-          "patient_output"
-        )
-      ) {
+      if (resource.patientOutputAllowed !== true) {
         return false;
       }
 
@@ -5693,7 +5818,10 @@ function getAvailablePatientResources() {
         resource.contexts?.pathologies || [];
 
       return resourcePathologies.some(pathology =>
-        selectedPathologies.includes(pathology)
+        selectedPathologies.has(pathology) ||
+        selectedPathologies.has(
+          normalizePatientResourcePathologyId(pathology)
+        )
       );
     })
     .sort(
@@ -5757,7 +5885,7 @@ function updateResourceSelection() {
     if (!resourceSelectionState.has(resource.id)) {
       resourceSelectionState.set(
         resource.id,
-        true
+        resource.basketDefaultEligible === true
       );
     }
   });
@@ -5869,7 +5997,7 @@ function cleanMedicalText(text) {
     .trim();
 
 }
-
+    
  window.copyPatientComment = function(id){
 
   const field = document.getElementById(id);
@@ -5885,8 +6013,8 @@ function cleanMedicalText(text) {
   document.execCommand("copy");
   document.body.removeChild(temp);
 
-};
-
+};   
+    
 function forceUpdateApp() {
   window.location.href = window.location.pathname + "?update=" + Date.now();
 }
@@ -6069,7 +6197,7 @@ keywords: [
 
   link:
     "https://www.has-sante.fr/upload/docs/application/pdf/2018-10/guide_aps_vf.pdf#page=23"
-}
+}   
 ];
 
 function normalizePrecautionSearch(text) {
@@ -6165,7 +6293,7 @@ function scrollModalToSearchTerm(searchTerm) {
   });
 
 }
-
+    
 function initPrecautionSearch() {
 
   const input =
@@ -6187,7 +6315,7 @@ function initPrecautionSearch() {
 
     results.innerHTML = "";
     clearAllPrecautionHighlights();
-
+      
    if (value.length < 3) {
 
       results.style.display = "none";
@@ -6275,7 +6403,7 @@ setTimeout(() => {
   scrollModalToSearchTerm(input.value);
 
 }, 150);
-
+         
 if (item.selector) {
 
   setTimeout(() => {
@@ -6307,14 +6435,14 @@ document.addEventListener("DOMContentLoaded", function(){
   initPrecautionSearch();
 
 });
-
+    
 function closeInfoModal() {
   document.getElementById("infoModal").classList.add("hidden");
 }
 // =========================
 // FENÊTRES INFO CONTEXTUELLES
 // =========================
-
+    
 function showSymptomesInfo() {
   openInfoModal(
     "Symptômes évocateurs de pathologie décompensée",
@@ -6330,7 +6458,7 @@ function showBlessureInfo() {
     "https://www.has-sante.fr/upload/docs/application/pdf/2018-10/guide_aps_vf.pdf#page=23"
   );
 }
-
+    
 function showContreIndicationsInfo() {
   openInfoModal(
     "Contre-indications / limitations à l’activité physique",
@@ -6347,7 +6475,7 @@ function showContreIndicationsMSKInfo() {
     "https://www.has-sante.fr/upload/docs/application/pdf/2018-10/guide_aps_vf.pdf#page=28"
   );
 }
-
+    
 function showRCVInfo() {
   openInfoModal(
     "Évaluation du RCV",
@@ -6416,8 +6544,8 @@ function showBackScratchInfo() {
 
 function closeInfoModal() {
   document.getElementById("infoModal").classList.add("hidden");
-}
-
+}  
+    
 function updatePathoHelp(){
 
   const container = document.getElementById("pathoHelpContainer");
@@ -6455,15 +6583,15 @@ function updatePathoHelp(){
 
   <span class="arrow" style="transition:transform 0.2s;">▶</span>
 
-  ${data.titre}
+  Contre-indications / limitations — ${data.titre}
 
 </summary>
 
 
 <div style="margin-top:8px;">
-
+          
 ⚠️ Contre-indications / Limitations<br>
-${data.contraintes.map((c, index) =>
+${data.contraintes.map((c, index) => 
   index === 0 && c.includes("CI temporaire AP ≥ modérée si")
     ? `${c}`
     : `- ${c}`
@@ -6472,7 +6600,7 @@ ${data.contraintes.map((c, index) =>
 </details>
   `;
 });
-
+    
   container.innerHTML = html;
 
 crContainer.innerHTML = "";
@@ -6494,7 +6622,7 @@ function copyAllCRC(){
     data.crc.forEach(c => text += "- " + c + "\\n");
   });
   navigator.clipboard.writeText(text);
-}
+}    
 
 const consultationForm =
   document.getElementById("consultationForm");
@@ -6531,7 +6659,7 @@ consultationForm.addEventListener("change", function(e){
   });
 
 }
-
+    
 /* =====================================
 3. INITIALISATION UI ===================
 ===================================== */
@@ -6719,12 +6847,12 @@ document.getElementById("inactif-subgroup")?.classList.add("hidden");
 document.getElementById("sixmois-subgroup")?.classList.add("hidden");
 
 updateNiveauButtons("clinique");
-
+    
 document.querySelectorAll(".patho").forEach(el => {
   el.addEventListener("change", updatePathoHelp);
-});
+});    
 }
-
+    
 function syncCRCModeDisplay() {
 
   document
@@ -6829,12 +6957,12 @@ function initCRCModeToggle() {
   });
 
 }
-
+    
 /* =====================================
 4. IMPORT / EXPORT / QR ===============
 ===================================== */
 function initImportExport() {
-
+    
 /* =========================
    SCANNER QR CODE
 ========================= */
@@ -6902,7 +7030,7 @@ function() {}
 });
 });
 }
-
+    
 if(closeQR){
   closeQR.addEventListener("click", function(){
 
@@ -6950,7 +7078,7 @@ if (importJSONInput) {
 
       const data = JSON.parse(reader.result);
    importPatientJSON(JSON.stringify(data));
-
+        
     // Pas moyens
 const pas = data?.resultats?.pas_moyens_jour_1_mois;
 if (pas !== undefined && pas !== null) {
@@ -6997,21 +7125,20 @@ const importance = data?.motivation?.importance_eva_0_10;
 if(importance !== undefined && importance !== null){
   const inputImportance = document.querySelector('input[name="importance_ap"]');
   if(inputImportance) inputImportance.value = importance;
-}
+}    
        const importanceComment = data?.motivation?.importance_commentaire;
 
-const block = document.getElementById("importance_patient_block");
-const field = document.getElementById("importance_patient_comment");
+const field =
+  document.getElementById("importance_patient_comment");
 
-if(block && field){
+if (
+  field &&
+  importanceComment &&
+  importanceComment.trim() !== ""
+) {
+  field.value = importanceComment;
+}
 
-if (importanceComment && importanceComment.trim() !== "") {
-
-    field.value = importanceComment;
-    block.style.display = "block";
-
-  }
- }
 /* ======================
    IMPORT EVA CONFIANCE
 ====================== */
@@ -7024,19 +7151,16 @@ if(confiance !== undefined && confiance !== null){
 }
 const confianceComment = data?.motivation?.confiance_commentaire;
 
-const blockC = document.getElementById("confiance_patient_block");
-const fieldC = document.getElementById("confiance_patient_comment");
+const fieldC =
+  document.getElementById("confiance_patient_comment");
 
-if(blockC && fieldC){
-
-  if(confianceComment){
-
-    fieldC.value = confianceComment;
-    blockC.style.display = "block";
-
-  }
-
-  }
+if (
+  fieldC &&
+  confianceComment &&
+  confianceComment.trim() !== ""
+) {
+  fieldC.value = confianceComment;
+}
 
 
 alert("Données patient importées.\n\nVérifiez et complétez les champs avant de générer le compte-rendu.");
@@ -7053,7 +7177,7 @@ alert("Données patient importées.\n\nVérifiez et complétez les champs avant 
 
 });
   }
-
+    
 }
 
 /* =====================================
@@ -7070,6 +7194,14 @@ function updateHAS(){
   const niveauViseRadios = document.querySelectorAll('input[name="niveau_vise"]');
   const niveauVise = document.querySelector('input[name="niveau_vise"]:checked')?.value;
 
+  const imcConditionRadios =
+    document.querySelectorAll(
+      'input[name="imc_condition"]'
+    );
+
+  const imcCategoryForHAS =
+    getImcCategoryForHAS();
+
   const niveauActuelRadios = document.querySelectorAll('input[name="niveau_actuel"]');
   const niveauActuel = document.querySelector('input[name="niveau_actuel"]:checked')?.value;
   const container = document.getElementById("hasContent");
@@ -7078,33 +7210,64 @@ function updateHAS(){
   clearHighlight(ageInput);
   rcvRadios.forEach(r => clearHighlight(r.closest("label")));
   niveauViseRadios.forEach(r => clearHighlight(r.closest("label")));
-  niveauActuelRadios.forEach(r => clearHighlight(r.closest("label")));
 
-    // 🔹 ÉTAT 1 : RIEN REMPLI
+  imcConditionRadios.forEach(r =>
+    clearHighlight(r.closest("label"))
+  );
+  niveauActuelRadios.forEach(r => clearHighlight(r.closest("label")));
+ 
+    // 🔹 ÉTAT 1 : CHAMPS NÉCESSAIRES MANQUANTS
 let missingFields = [];
 
 // Vérification âge
 if (!age) {
   highlightMissing(ageInput);
-  missingFields.push("l'âge");
+  missingFields.push({
+    label: "l'âge",
+    targetId: "age_input"
+  });
 }
 
 // Vérification RCV
 if (!rcv) {
   rcvRadios.forEach(r => highlightMissing(r.closest("label")));
-  missingFields.push("le risque cardiovasculaire");
+  missingFields.push({
+    label: "le risque cardiovasculaire",
+    targetId: "rcv-container"
+  });
 }
 
 // Vérification niveau visé
 if (!niveauVise) {
   niveauViseRadios.forEach(r => highlightMissing(r.closest("label")));
-  missingFields.push("le niveau d'activité visé");
+  missingFields.push({
+    label: "l’intensité visée",
+    targetId: "niveau-vise-container"
+  });
+}
+
+if (
+  niveauVise === "eleve" &&
+  rcv === "faible" &&
+  !imcCategoryForHAS
+) {
+  imcConditionRadios.forEach(r =>
+    highlightMissing(r.closest("label"))
+  );
+
+  missingFields.push({
+    label: "la catégorie d’IMC si une activité physique d’intensité élevée est visée avec un risque cardiovasculaire faible",
+    targetId: "imc_fallback"
+  });
 }
 
 // Vérification niveau actuel
 if (!niveauActuel) {
   niveauActuelRadios.forEach(r => highlightMissing(r.closest("label")));
-  missingFields.push("le niveau d'activité actuel");
+  missingFields.push({
+    label: "le niveau d’activité physique actuel",
+    targetId: "niveau-container"
+  });
 }
 
 // Si champs manquants → message global
@@ -7119,23 +7282,21 @@ if (missingFields.length > 0) {
         border-radius:6px;
         font-size:0.9rem;
       ">
-      ⚠️ Merci de renseigner les éléments suivants :<br><br>
-      ${missingFields.map(f => "• " + f).join("<br>")}
-      <br><br>
-      Cela est nécessaire pour afficher les recommandations du guide HAS.
+ ⚠️ Merci de renseigner les éléments suivants pour afficher les recommandations du guide HAS :<br>
+${missingFields.map(f => `• ${f.label} <button type="button" class="has-missing-jump" onclick="scrollToHASMissingField('${f.targetId}')">Aller au champ</button>`).join("<br>")}
       </div>
     `;
   }
 
   return;
 }
-
+    
   const model = buildClinicalModel();
   const reco = runHAS(model);
 displayHASRecommendations(reco);
 
 }
-
+    
 // =====================================
 // 🔒 HELPERS EXTRACTION FIABLE
 // =====================================
@@ -7149,7 +7310,7 @@ function getPathoValues() {
   return Array.from(document.querySelectorAll(".patho:checked"))
     .map(el => el.value);
 }
-
+  
 function updateOrientationHelp() {
 
   const helpContent =
@@ -7161,6 +7322,36 @@ function updateOrientationHelp() {
 
   helpContent.innerHTML =
     "Aucun point particulier identifié.";
+}
+
+function getImcCategoryForHAS() {
+  const taille =
+    parseFloat(
+      document.getElementById("taille_input")?.value
+    );
+
+  const poids =
+    parseFloat(
+      document.getElementById("poids_input")?.value
+    );
+
+  if (
+    Number.isFinite(taille) &&
+    taille > 0 &&
+    Number.isFinite(poids) &&
+    poids > 0
+  ) {
+    const imc =
+      poids / ((taille / 100) ** 2);
+
+    return imc >= 35
+      ? ">=35"
+      : "<35";
+  }
+
+  return document.querySelector(
+    'input[name="imc_condition"]:checked'
+  )?.value || null;
 }
 
 function runHAS(model){
@@ -7183,9 +7374,11 @@ function runHAS(model){
 
   const age = parseInt(document.getElementById("age_input")?.value) || null;
 
-  const imcText = document.getElementById("imc_result")?.innerText || "";
-  const imcMatch = imcText.match(/IMC : ([0-9.]+)/);
-  const imc = imcMatch ? parseFloat(imcMatch[1]) : null;
+  const imcCategoryForHAS =
+    getImcCategoryForHAS();
+
+  const imcGte35 =
+    imcCategoryForHAS === ">=35";
 
   // =====================================
   // 🔹 EXTRACTION FIABLE
@@ -7202,7 +7395,7 @@ const grossesse =
 const grossesseRisque =
   document.getElementById("grossesse_comorbidite_checkbox")?.checked ||
   document.getElementById("grossesse_complication_checkbox")?.checked;
-
+    
   const handicap = document.getElementById("handicap_checkbox")?.checked || false;
 
   const respiratoire =
@@ -7244,7 +7437,7 @@ const avisSpecialiseOk = document.querySelector('input[name="avis_specialise_ok"
 const mrcConcernee =
   respiratoire &&
   (niveauVise === "modere" || niveauVise === "eleve");
-
+    
 // =========================
 // 🔥 1️⃣ PRIORITÉ ABSOLUE — GROSSESSE À RISQUE
 // =========================
@@ -7281,7 +7474,7 @@ else if (handicap) {
 // =========================
 // 🔥 4️⃣ MRC (HAS)
 // =========================
-
+    
 // 🔥 4️⃣ MRC (HAS)
 else if (mrcConcernee) {
 
@@ -7318,7 +7511,11 @@ else if (
 
 else if (
 
-  (niveauVise === "eleve" && imc >= 35) ||
+  (
+    niveauVise === "eleve" &&
+    rcv === "faible" &&
+    imcGte35
+  ) ||
 
   (
     niveauVise === "modere" &&
@@ -7482,7 +7679,7 @@ function formatHASRecommendation(text) {
     .replace(/peut se justifier/gi, "<strong>peut se justifier</strong>");
 
 }
-
+    
 function displayHASRecommendations(reco){
 
   let html = `<div style="
@@ -7547,7 +7744,7 @@ function getSelectedCRC(){
 
   return values;
 }
-
+    
     function handleGenerate(e, options = {}) {
 
   e.preventDefault();
@@ -7561,7 +7758,7 @@ function getSelectedCRC(){
       ? modeBeforeGenerate
       : "long";
 
-
+     
     if (document.activeElement) {
     document.activeElement.blur();
   }
@@ -7583,7 +7780,7 @@ const warning = document.getElementById("crcDirtyWarning");
 if (warning) {
   warning.classList.add("hidden");
 }
-
+       
 activeMode = targetMode;
 
 document.getElementById("formatTabs").classList.remove("hidden");
@@ -7679,7 +7876,7 @@ const pathoLabels = selectedPathos
   })
 
   .filter(Boolean);
-
+ 
   // 🔹 ATCD libres
   const rawAutres =
     document.getElementById("autresAtcd")?.value || "";
@@ -7810,7 +8007,7 @@ return raw
 
       // virgule début
       .replace(/^,\s*/, "")
-
+      
       // minuscule après virgule
       .replace(/,\s+([A-ZÉÈÀ])/g, (match, p1) =>
         ", " + p1.toLowerCase()
@@ -7938,6 +8135,36 @@ Conseil(s) transmis au patient : ${sentence}.
 `;
 }
 
+function getPatientPathologyShortLabel(pathologyId) {
+  const patientLabels = {
+    hta: "Hypertension artérielle",
+    coronaropathie: "Coronaropathie",
+    icc: "Insuffisance cardiaque",
+    aomi: "Artériopathie des membres inférieurs",
+    dt1: "Diabète de type 1",
+    dt2: "Diabète de type 2",
+    obesite: "Obésité",
+    bpco: "BPCO",
+    asthme: "Asthme",
+    avc: "AVC",
+    parkinson: "Maladie de Parkinson",
+    sep: "Sclérose en plaques",
+    arthrose: "Arthrose",
+    lombalgie: "Lombalgie",
+    pr: "Polyarthrite rhumatoïde",
+    spa: "Spondylarthrite",
+    depression: "Dépression",
+    schizophrenie: "Schizophrénie",
+    cancer: "Cancer",
+    pa_maintien: "Personnes âgées – maintien des capacités",
+    pa_chute: "Personnes âgées – risque de chute",
+    grossesse: "Grossesse",
+    post_partum: "Post-partum"
+  };
+
+  return patientLabels[pathologyId] || pathologyId.toUpperCase();
+}
+
 function buildCRCPathoBloc(
   mode = "long",
   clinicalContext = null,
@@ -7965,7 +8192,7 @@ function buildCRCPathoBloc(
 
     // 🔹 LABEL
     const full = PATHO_DATA[p.value]?.titre || p.value;
-    const short = p.value.toUpperCase(); // HTA, DT2...
+    const short = getPatientPathologyShortLabel(p.value);
 
     grouped[p.value] = {
       items,
@@ -8062,7 +8289,9 @@ const itemsText =
     const { items, short } = grouped[key];
     if (!items || items.length === 0) return;
 
-lines.push(`${short} : ${items.join(", ")}`);
+    lines.push(
+      `- <span style="font-weight:600;">${short} :</span> ${items.join(", ")}`
+    );
   });
 
   if (lines.length === 0) return "";
@@ -8665,7 +8894,7 @@ function renderLongLetterV2(
 ) {
 
   const p = model.patient;
-
+          
   const inputDate = document.querySelector('input[name="date_courrier"]')?.value;
 
   const today = inputDate
@@ -8679,7 +8908,7 @@ function renderLongLetterV2(
         month: 'long',
         year: 'numeric'
       });
-
+          
   const salutations =
     model.meta.destinataire === "consoeur" ? "Chère consœur," :
     model.meta.destinataire === "confrere" ? "Cher confrère," :
@@ -8713,7 +8942,7 @@ const antecedentsBloc =
 const traitementsBloc = buildTraitementsBloc();
 const objectifsBloc = buildObjectivesBlock(model);
 const objectifsCount = getObjectivesCount(model);
-
+          
   return `
 <p style="text-align:right;">Le ${today}</p>
 
@@ -8787,7 +9016,7 @@ Je me tiens à votre disposition pour toute précision complémentaire.
 
 ${renderPhysicianSignature()}
 `;
-}
+}     
      function renderParagraphVersion(
   model,
   clinicalContext = null
@@ -8796,7 +9025,7 @@ ${renderPhysicianSignature()}
   const p = model.patient;
   const titre = p.sexe === "femme" ? "Madame" : "Monsieur";
   const participe = p.sexe === "femme" ? "vue" : "vu";
-
+                
   const evaluationBloc = buildEvaluationAP(model);
   const physicalTestsBloc = buildPhysicalTestsCRCBlock(
     model,
@@ -8811,8 +9040,8 @@ ${renderPhysicianSignature()}
     "paragraph",
     clinicalContext,
     model
-  );
-
+  );   
+ 
   const traitementsBloc = buildTraitementsBloc();
   const objectifsBloc = buildObjectivesBlock(model);
   const objectifsCount = getObjectivesCount(model);
@@ -9285,6 +9514,14 @@ function buildOrdonnanceQuickAccessBlock(
           )
       : [];
 
+  const quickAccessCount =
+    1 + ordonnanceResources.length;
+
+  const quickAccessTitle =
+    quickAccessCount > 1
+      ? "Ressources utiles proposées :"
+      : "Ressource utile proposée :";
+
   const quickAccessItems =
     [
       buildResourceQrMarkup(
@@ -9338,7 +9575,7 @@ function buildOrdonnanceQuickAccessBlock(
     font-size:12px;
     text-align:center;
   ">
-    Ressources utiles lors des séances d’activité physique :
+    ${quickAccessTitle}
   </div>
 
   <div style="
@@ -9375,7 +9612,7 @@ const decisionBloc = buildDecisionBloc(model)
   .replace("sont préconisées", "vous sont recommandées")
   .replace("peut être proposée", "peut vous être proposée")
   .replace("peuvent être proposées", "peuvent vous être proposées");
-
+             
 const prescriptionBloc = buildPrescription({ ...model, context: "patient" })
   .replace("Une activité physique d’endurance est recommandée", "Votre médecin vous a prescrit une ordonnance d’activité physique d’endurance")
   .replace("Un travail de renforcement musculaire est conseillé", "Votre médecin vous a prescrit un travail de renforcement musculaire")
@@ -9415,7 +9652,7 @@ Augmenter progressivement votre niveau d’activité physique est important à l
 
   if (model.motivation.stade === "action") {
     return `<p>
-Bravo ! Vous avez réussi à être plus actif depuis plusieurs semaines ou mois. Continuez, vous êtes sur la bonne voie.
+Bravo ! Vous avez réussi à être plus actif depuis plusieurs semaines ou mois. Continuez, vous êtes sur la bonne voie. 
 Augmenter progressivement votre niveau d’activité physique reste important pour votre motivation, mais aussi pour votre cœur, vos articulations et vos tendons, afin qu’ils puissent continuer à s’adapter en toute sécurité.
 </p>`;
   }
@@ -10767,7 +11004,7 @@ rulesParagraph.textContent =
       .replace(/[ \t]+\n/g, "\n")
       .trim();
 
-
+ 
 }
 
   const finalTextContainer =
@@ -10779,7 +11016,7 @@ rulesParagraph.textContent =
   if (finalTextOutput) {
     finalTextOutput.value = renderedOutput.text;
   }
-
+  
 isEditingOutput = false;
 
 finalTextContainer.style.display = "none";
@@ -10851,23 +11088,23 @@ function formatName(str) {
 preview.textContent = (formatted && formatted !== value)
   ? `→ ${formatted}`
   : "";
-}
+}  
 
 function openIdentityModal(action) {
   identityAction = action;
-
+    
 const confirmBtn = document.getElementById("confirmPrint");
 
 if (confirmBtn) {
   confirmBtn.textContent = action === "copy" ? "Copier" : "Imprimer";
 }
-
+    
   document.getElementById("modalPrenom").value = lastPrenom || "";
   document.getElementById("modalNom").value = lastNom || "";
-
+    
 // 🔥 RESET éventuel overlay fantôme
 document.body.style.pointerEvents = "auto";
-
+    
   document.getElementById("identityModal").classList.remove("hidden");
 
   // 🔥 FIX FOCUS
@@ -11116,7 +11353,7 @@ if (!win) {
   alert("Popup bloquée par le navigateur");
   return;
 }
-
+    
   win.document.write(`
     <html>
       <head>
@@ -11407,19 +11644,12 @@ function resetBlocAutoEvaluationPatient() {
     importanceInput.value = "";
   }
 
-  const importanceBlock =
-    document.getElementById("importance_patient_block");
+const importanceField =
+  document.getElementById("importance_patient_comment");
 
-  const importanceField =
-    document.getElementById("importance_patient_comment");
-
-  if (importanceField) {
-    importanceField.value = "";
-  }
-
-  if (importanceBlock) {
-    importanceBlock.style.display = "none";
-  }
+if (importanceField) {
+  importanceField.value = "";
+}
 
   // =========================
   // EVA CONFIANCE
@@ -11432,19 +11662,12 @@ function resetBlocAutoEvaluationPatient() {
     confianceInput.value = "";
   }
 
-  const confianceBlock =
-    document.getElementById("confiance_patient_block");
+const confianceField =
+  document.getElementById("confiance_patient_comment");
 
-  const confianceField =
-    document.getElementById("confiance_patient_comment");
-
-  if (confianceField) {
-    confianceField.value = "";
-  }
-
-  if (confianceBlock) {
-    confianceBlock.style.display = "none";
-  }
+if (confianceField) {
+  confianceField.value = "";
+}
 
   // =========================
   // RESET UI MOTIVATION
@@ -11461,7 +11684,7 @@ function resetBlocAutoEvaluationPatient() {
 
     });
 
-}
+}    
 function importPatientJSON(jsonText) {
 
   isImporting = true;
@@ -11514,7 +11737,7 @@ try {
   return;
 
 }
-
+      
     questionnaire = data.q ?? data.questionnaire;
    niveau =
  data.n ??
@@ -11544,8 +11767,8 @@ if (actifDepuis === "non") actifDepuis = "moins_6_mois";
       const importanceTruncated = data.ci_truncated ?? false;
     confianceComment = data.cc ?? data.confiance_commentaire;
       const confianceTruncated = data.cc_truncated ?? false;
-
-
+           
+    
        isProgrammaticUpdate = true;
 
         if (questionnaire) {
@@ -11572,15 +11795,27 @@ if (niveau) {
   });
 // 🔥 appliquer motivation APRÈS mise à jour UI
 setTimeout(() => {
-  appliquerMotivation(actifDepuis, apEnvisagee, ap6Mois);
+
+  appliquerMotivation(
+    actifDepuis,
+    apEnvisagee,
+    ap6Mois
+  );
+
+  if (
+    typeof updatePapQuickOptionalSummaries === "function"
+  ) {
+    updatePapQuickOptionalSummaries();
+  }
+
 }, 50);
 }
-
+  
  if (pas !== undefined && pas !== null) {
   const pasInput = document.querySelector('input[name="nombre_pas"]');
   if (pasInput) pasInput.value = pas;
 }
-
+          
 if (sedentarite !== undefined && sedentarite !== null) {
 
   let heures = 0;
@@ -11605,61 +11840,53 @@ if (sedentarite !== undefined && sedentarite !== null) {
     sedRadio.dispatchEvent(new Event("change"));
   }
 }
-
+          
 if (importance !== undefined && importance !== null) {
   const imp = document.querySelector('input[name="importance_ap"]');
   if (imp) imp.value = importance;
 }
+            
+const impField =
+  document.getElementById("importance_patient_comment");
 
-const impBlock = document.getElementById("importance_patient_block");
-const impField = document.getElementById("importance_patient_comment");
+if (impField) {
 
-if (impBlock && impField) {
-
-  if (typeof importanceComment === "string" && importanceComment.trim() !== "") {
-
+  if (
+    typeof importanceComment === "string" &&
+    importanceComment.trim() !== ""
+  ) {
     impField.value = importanceComment;
-    impBlock.style.display = "block";
 
   } else if (importanceTruncated) {
-
-    impField.value = "Commentaire non transmis via QR code (trop long).\nConsultez le fichier JSON ou interrogez le patient.";
-    impBlock.style.display = "block";
-
-  } else {
-
-    impBlock.style.display = "none";
-
+    impField.value =
+      "Commentaire non transmis via QR code (trop long).\n" +
+      "Consultez le fichier JSON ou interrogez le patient.";
   }
-
 }
+
  if (confiance !== undefined && confiance !== null) {
   const conf = document.querySelector('input[name="confiance_ap"]');
   if (conf) conf.value = confiance;
 }
 const confBlock = document.getElementById("confiance_patient_block");
-const confField = document.getElementById("confiance_patient_comment");
+const confField =
+  document.getElementById("confiance_patient_comment");
 
-if (confBlock && confField) {
+if (confField) {
 
-  if (typeof confianceComment === "string" && confianceComment.trim() !== "") {
-
+  if (
+    typeof confianceComment === "string" &&
+    confianceComment.trim() !== ""
+  ) {
     confField.value = confianceComment;
-    confBlock.style.display = "block";
 
   } else if (confianceTruncated) {
-
-    confField.value = "Commentaire non transmis via QR code (trop long).\nConsultez le fichier JSON ou interrogez le patient.";
-    confBlock.style.display = "block";
-
-  } else {
-
-    confBlock.style.display = "none";
-
+    confField.value =
+      "Commentaire non transmis via QR code (trop long).\n" +
+      "Consultez le fichier JSON ou interrogez le patient.";
   }
-
 }
-
+          
 requestAnimationFrame(() => {
 
   requestAnimationFrame(() => {
@@ -11670,14 +11897,14 @@ requestAnimationFrame(() => {
   });
 
 });
-
+      
 }
 function appliquerMotivation(actifDepuis, apEnvisagee, ap6Mois){
 
     const actifBlock = document.getElementById('actif-subgroup');
     const inactifBlock = document.getElementById('inactif-subgroup');
     const sixMoisBlock = document.getElementById('sixmois-subgroup');
-
+ 
     // 🔥 RESET COMPLET
   document.querySelectorAll('input[name="actif_depuis"]').forEach(r => r.checked = false);
   document.querySelectorAll('input[name="ap_envisagee"]').forEach(r => r.checked = false);
@@ -11692,52 +11919,68 @@ function appliquerMotivation(actifDepuis, apEnvisagee, ap6Mois){
     return;
   }
 
-  // 🔹 ACTIF
- if (actifDepuis) {
-  const r = document.querySelector(
-    `input[name="actif_depuis"][value="${actifDepuis}"]`
-  );
+  const niveauActuel =
+    document.querySelector(
+      'input[name="niveau_actuel"]:checked'
+    )?.value || null;
 
-  if (r) {
+  // 🔹 NIVEAU ACTIF / TRÈS ACTIF / MOYENNEMENT ACTIF
+  if (
+    niveauActuel === "actif" ||
+    niveauActuel === "tres_actif" ||
+    niveauActuel === "moyennement_actif"
+  ) {
+
     actifBlock.classList.remove("hidden");
     actifBlock.style.display = "flex";
 
-    r.checked = true;
-  }
-}
+    if (actifDepuis) {
+      const r = document.querySelector(
+        `input[name="actif_depuis"][value="${actifDepuis}"]`
+      );
 
-  // 🔹 AP ENVISAGÉE
-if (apEnvisagee) {
-
-  inactifBlock.classList.remove("hidden");
-  inactifBlock.style.display = "flex";
-
-  const r = document.querySelector(
-    `input[name="ap_envisagee"][value="${apEnvisagee}"]`
-  );
-
-  if (r) {
-    r.checked = true;
-
-    if (apEnvisagee === "non") {
-
-      sixMoisBlock.classList.remove("hidden");
-      sixMoisBlock.style.display = "flex";
-
-      if (ap6Mois) {
-        const r6 = document.querySelector(
-          `input[name="ap_6_mois"][value="${ap6Mois}"]`
-        );
-
-        if (r6) r6.checked = true;
+      if (r) {
+        r.checked = true;
       }
     }
   }
-}
+
+  // 🔹 NIVEAU INACTIF
+  if (niveauActuel === "inactif") {
+
+    inactifBlock.classList.remove("hidden");
+    inactifBlock.style.display = "flex";
+
+    if (apEnvisagee) {
+      const r = document.querySelector(
+        `input[name="ap_envisagee"][value="${apEnvisagee}"]`
+      );
+
+      if (r) {
+        r.checked = true;
+      }
+
+      if (apEnvisagee === "non") {
+
+        sixMoisBlock.classList.remove("hidden");
+        sixMoisBlock.style.display = "flex";
+
+        if (ap6Mois) {
+          const r6 = document.querySelector(
+            `input[name="ap_6_mois"][value="${ap6Mois}"]`
+          );
+
+          if (r6) {
+            r6.checked = true;
+          }
+        }
+      }
+    }
+  }
 
 }
 
-
+    
 function updateNiveauButtons(mode){
 
   const tres = document.getElementById("niveau_tres_actif").closest("label");
@@ -11779,7 +12022,7 @@ if(mode === "marshall"){
 // ==========================
 
 function initAge() {
-
+    
 const ageInput = document.getElementById("age_input");
 const atcdFamilialBlock = document.getElementById("atcd_familial_block");
 
@@ -11895,7 +12138,7 @@ function initIMC() {
   */
   calculIMC();
 }
-
+            
  function initGrossesse() {
 
   const sexeRadios = document.querySelectorAll('input[name="sexe"]');
@@ -11929,7 +12172,7 @@ function initIMC() {
     });
   }
 
-}
+}           
 
 function initSymptomes() {
 
@@ -11982,7 +12225,7 @@ function initRespiratoire() {
 
   updateDisplay();
 }
-
+            
 function initHandicap() {
 
   const handicapCheckbox = document.getElementById("handicap_checkbox");
@@ -12032,7 +12275,7 @@ function initAutresAtcd() {
 
   updateDisplay();
 }
-
+ 
         function initActivitePhysique() {
 
   const questionnaireRadios = document.querySelectorAll('input[name="questionnaire"]');
@@ -12041,7 +12284,7 @@ function initAutresAtcd() {
 
 const heuresAssisesInput = document.querySelector('input[name="heures_assises"]');
 const sedentaireRadios = document.querySelectorAll('input[name="sedentaire"]');
-
+            
   const actifBlock = document.getElementById('actif-subgroup');
   const inactifBlock = document.getElementById('inactif-subgroup');
   const sixMoisBlock = document.getElementById('sixmois-subgroup');
@@ -12099,7 +12342,7 @@ function updateNiveauUI(value) {
   }
 
 }
-
+            
 function updateSedentariteAuto() {
 
   if (!heuresAssisesInput) return;
@@ -12121,7 +12364,7 @@ function updateSedentariteAuto() {
   }
 
 }
-
+            
   // 🎯 QUESTIONNAIRE
 questionnaireRadios.forEach(radio => {
   radio.addEventListener("change", function(){
@@ -12161,15 +12404,15 @@ questionnaireRadios.forEach(radio => {
       updateAP(this.value);
     });
   });
-
+            
 if (heuresAssisesInput) {
   heuresAssisesInput.addEventListener("input", updateSedentariteAuto);
 }
   // 🔥 INIT ÉTAT
 resetMotivation();
 
-}
-
+} 
+        
             function toggleSubgroup(groupName, subgroupId, extraBlockId = null) {
   const radios = document.querySelectorAll(`input[name="${groupName}"]`);
   const subgroup = document.getElementById(subgroupId);
@@ -12190,7 +12433,7 @@ resetMotivation();
       });
     }
   }
-
+    
   function updateDisplay() {
     const selected = document.querySelector(`input[name="${groupName}"]:checked`);
 
@@ -12416,9 +12659,6 @@ function resetPhysicalTestsPanelAfterReset() {
   const panel =
     document.getElementById("physical_tests_panel");
 
-  const summary =
-    document.getElementById("physical_tests_summary");
-
 const optionalTestDetails =
   document.querySelectorAll(
     "#physical_tests_panel details.physical-test-domain"
@@ -12430,11 +12670,6 @@ const optionalTestDetails =
 
   if (panel) {
     panel.classList.add("hidden");
-  }
-
-  if (summary) {
-    summary.textContent =
-      "non renseignés · Ajouter / modifier";
   }
 
   if (optionalTestDetails) {
@@ -12814,16 +13049,19 @@ function openPhysicalTestsPanelIfBilanRequested() {
 
 function updatePhysicalTestsPanel() {
 
-  const enabled =
-    document.getElementById("physical_tests_enabled");
+const enabled =
+  document.getElementById("physical_tests_enabled");
 
-  const panel =
-    document.getElementById("physical_tests_panel");
+const panel =
+  document.getElementById("physical_tests_panel");
 
-  const summary =
-    document.getElementById("physical_tests_summary");
+const toggleButton =
+  document.getElementById("physicalTestsToggleButton");
 
-  if (!enabled || !panel || !summary) return;
+const statusSummary =
+  document.getElementById("physicalTestsStatusSummary");
+
+if (!enabled || !panel) return;
 
   updateTM6ReferenceDisplay();
   updateTM6CardiorespiratoryDetails();
@@ -12848,33 +13086,44 @@ if (
     panel.classList.add("hidden");
   }
 
+if (toggleButton) {
+
+  toggleButton.setAttribute(
+    "aria-expanded",
+    enabled.checked ? "true" : "false"
+  );
+
+  toggleButton.textContent =
+    enabled.checked
+      ? "▾ Masquer"
+      : "▸ Compléter";
+
+}
+
+if (statusSummary) {
+
   const physicalTests =
     typeof getPhysicalTestsModel === "function"
       ? getPhysicalTestsModel()
       : { hasData: false };
 
-  if (physicalTests.hasData) {
+  let statusText = "";
 
- if (physicalTests.status?.non_realises) {
-  summary.textContent =
-    "tests non réalisés";
-  return;
+  if (physicalTests.status?.non_realises) {
+    statusText = "tests non réalisés";
+  } else if (physicalTests.status?.a_confier) {
+    statusText = "tests à prévoir / à confier";
+  } else if (physicalTests.hasData) {
+    statusText = "résultats renseignés";
+  }
+
+  statusSummary.textContent = statusText;
+  statusSummary.classList.toggle(
+    "hidden",
+    !statusText
+  );
 }
 
-    if (physicalTests.status?.a_confier) {
-      summary.textContent =
-        "tests à prévoir / à confier";
-      return;
-    }
-
-    summary.textContent =
-      "résultats renseignés";
-
-  } else {
-
-    summary.textContent =
-      "non renseignés · Ajouter / modifier";
-  }
 }
 
 function initPhysicalTestsPanel() {
@@ -12896,12 +13145,32 @@ if (tm6CardioDetails) {
     "toggle",
     updatePhysicalTestsPanel
   );
-}
+} 
     updatePhysicalTestsPanel();
     return;
   }
 
   window._physicalTestsPanelInitialized = true;
+
+const toggleButton =
+  document.getElementById("physicalTestsToggleButton");
+
+const enabled =
+  document.getElementById("physical_tests_enabled");
+
+if (toggleButton && enabled) {
+
+  toggleButton.addEventListener("click", function() {
+
+    enabled.checked = !enabled.checked;
+
+    enabled.dispatchEvent(
+      new Event("change", { bubbles: true })
+    );
+
+  });
+
+}
 
 block.addEventListener("input", updatePhysicalTestsPanel);
 block.addEventListener("change", updatePhysicalTestsPanel);
@@ -13474,7 +13743,7 @@ if (
 
   const renforcementDuree =
   document.querySelector('input[name="duree_renforcement"]')?.value;
-
+  
 if (renforcementFrequence) {
 
   prescriptionModel.activites.push({
@@ -13700,6 +13969,31 @@ function clearHighlight(el){
   el.classList.remove("has-missing");
 }
 
+function scrollToHASMissingField(targetId) {
+  const target =
+    document.getElementById(targetId);
+
+  if (!target) {
+    return;
+  }
+
+  target.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  const focusable =
+    target.matches("input, textarea, select, button")
+      ? target
+      : target.querySelector("input, textarea, select, button");
+
+  if (focusable) {
+    setTimeout(() => {
+      focusable.focus({ preventScroll: true });
+    }, 300);
+  }
+}
+
 function initHASListeners() {
 
   document.querySelectorAll('.patho').forEach(cb => {
@@ -13741,7 +14035,7 @@ document.querySelectorAll('input, textarea').forEach(el => {
 
   updatePathoRules();
 }
-
+    
 function initActionButtons() {
 
 document.getElementById("confirmPrint")?.addEventListener("click", function() {
@@ -13803,7 +14097,7 @@ refreshBtn.onclick = function(e){
 };
 
 }
-
+    
   const printBtn = document.getElementById('printReport');
 
   if (printBtn) {
@@ -14562,7 +14856,7 @@ function updateRespiratoireFromPatho() {
 
   // 🔄 synchronisation initiale
   updateRespiratoireFromPatho();
-
+    
 // 🔵 SYNCHRO INVERSE : MRC → BPCO / ASTHME
 if (respiratoire) {
   respiratoire.addEventListener("change", () => {
@@ -14576,6 +14870,264 @@ if (respiratoire) {
 }
 }
 
+// ===============================
+// MODE CONSULTATION RAPIDE / COMPLÈTE
+// Lot 1 : toggle UX uniquement
+// ===============================
+function updatePapPathoRulesDisclosure(isQuickMode) {
+  document
+    .querySelectorAll("#pathoRulesContainer details.pap-patho-rule-details")
+    .forEach(detail => {
+      detail.open = !isQuickMode;
+    });
+}
+
+function updatePapQuickOptionalSummaries() {
+
+  // =========================
+  // TRAITEMENTS
+  // =========================
+
+  const treatmentInput =
+    document.getElementById("traitementsActuels");
+
+  const treatmentsSummary =
+    document.getElementById("papQuickTreatmentsSummary");
+
+  if (treatmentsSummary) {
+
+    const hasTreatments =
+      Boolean(treatmentInput?.value?.trim());
+
+    treatmentsSummary.classList.toggle(
+      "hidden",
+      !hasTreatments
+    );
+  }
+
+
+  // =========================
+  // MOTIVATION
+  // =========================
+
+  const motivationSummary =
+    document.getElementById("papQuickMotivationSummary");
+
+  const motivationDetail =
+    document.getElementById("papQuickMotivationDetail");
+
+  if (motivationSummary && motivationDetail) {
+
+const motivationFields =
+  motivationDetail.querySelectorAll(
+    'textarea[name="leviers"], ' +
+    'textarea[name="freins"], ' +
+    'input[name="importance_ap"], ' +
+    'input[name="confiance_ap"], ' +
+    '#importance_patient_comment, ' +
+    '#confiance_patient_comment'
+  );
+
+    const hasMotivationDetails =
+      Array.from(motivationFields).some(field =>
+        String(field.value ?? "").trim() !== ""
+      );
+
+    motivationSummary.classList.toggle(
+      "hidden",
+      !hasMotivationDetails
+    );
+  }
+}
+
+function initPapQuickOptionalBlocks() {
+
+  // =========================
+  // TRAITEMENTS
+  // =========================
+
+  const toggle =
+    document.getElementById("papQuickTreatmentsToggle");
+
+  const detail =
+    document.getElementById("papQuickTreatmentsDetail");
+
+  if (toggle && detail) {
+    toggle.addEventListener("click", function() {
+      const isOpen =
+        detail.classList.toggle("pap-quick-optional-open");
+
+      toggle.setAttribute(
+        "aria-expanded",
+        isOpen ? "true" : "false"
+      );
+
+      toggle.textContent =
+        isOpen
+          ? "▾ Masquer les traitements"
+          : "▸ Compléter les traitements";
+    });
+  }
+
+  // =========================
+  // ÉVALUATION AP DÉTAILLÉE
+  // =========================
+
+  const apToggle =
+    document.getElementById("papQuickApDetailsToggle");
+
+  const apDetails =
+    document.querySelectorAll(".pap-quick-ap-detail");
+
+if (apToggle && apDetails.length) {
+  apToggle.addEventListener("click", function() {
+
+    const isOpen =
+      apToggle.getAttribute("aria-expanded") !== "true";
+
+    apDetails.forEach(el => {
+      el.classList.toggle(
+        "pap-quick-optional-open",
+        isOpen
+      );
+    });
+
+    document.body.classList.toggle(
+      "pap-quick-show-ap-details",
+      isOpen
+    );
+
+    apToggle.setAttribute(
+      "aria-expanded",
+      isOpen ? "true" : "false"
+    );
+
+    apToggle.textContent =
+      isOpen
+        ? "▾ Masquer"
+        : "▸ Compléter";
+  });
+}
+
+    // =========================
+  // ÉVALUATION MOTIVATIONNELLE
+  // =========================
+
+  const motivationToggle =
+    document.getElementById("papQuickMotivationToggle");
+
+  const motivationDetail =
+    document.getElementById("papQuickMotivationDetail");
+
+  if (motivationToggle && motivationDetail) {
+    motivationToggle.addEventListener("click", function() {
+
+      const isOpen =
+        motivationDetail.classList.toggle(
+          "pap-quick-optional-open"
+        );
+
+      motivationToggle.setAttribute(
+        "aria-expanded",
+        isOpen ? "true" : "false"
+      );
+
+      motivationToggle.textContent =
+        isOpen
+          ? "▾ Masquer"
+          : "▸ Compléter";
+    });
+  }
+
+ // =========================
+// RÉSUMÉS FACTUELS
+// =========================
+
+const treatmentInput =
+  document.getElementById("traitementsActuels");
+
+if (
+  treatmentInput &&
+  !treatmentInput.dataset.papQuickSummaryBound
+) {
+
+  treatmentInput.dataset.papQuickSummaryBound = "true";
+
+  treatmentInput.addEventListener(
+    "input",
+    updatePapQuickOptionalSummaries
+  );
+}
+
+
+const motivationDetailForSummary =
+  document.getElementById("papQuickMotivationDetail");
+
+if (
+  motivationDetailForSummary &&
+  !motivationDetailForSummary.dataset.papQuickSummaryBound
+) {
+
+  motivationDetailForSummary.dataset.papQuickSummaryBound =
+    "true";
+
+  motivationDetailForSummary.addEventListener(
+    "input",
+    updatePapQuickOptionalSummaries
+  );
+
+  motivationDetailForSummary.addEventListener(
+    "change",
+    updatePapQuickOptionalSummaries
+  );
+}
+
+
+updatePapQuickOptionalSummaries();
+}
+
+function initPapConsultationModeToggle() {
+  const fullModeBtn = document.getElementById("papFullModeBtn");
+  const quickModeBtn = document.getElementById("papQuickModeBtn");
+  const quickModeNotice = document.getElementById("papQuickModeNotice");
+
+  if (!fullModeBtn || !quickModeBtn) {
+    return;
+  }
+
+  function setPapConsultationMode(mode) {
+    const isQuickMode = mode === "quick";
+
+    document.body.classList.toggle("pap-quick-mode", isQuickMode);
+
+    updatePapPathoRulesDisclosure(isQuickMode);
+
+    if (typeof updateMedicationApaPanel === "function") {
+     updateMedicationApaPanel();
+   }
+
+    fullModeBtn.classList.toggle("pap-mode-btn-active", !isQuickMode);
+    quickModeBtn.classList.toggle("pap-mode-btn-active", isQuickMode);
+
+    fullModeBtn.setAttribute("aria-pressed", String(!isQuickMode));
+    quickModeBtn.setAttribute("aria-pressed", String(isQuickMode));
+
+    if (quickModeNotice) {
+      quickModeNotice.classList.toggle("hidden", !isQuickMode);
+    }
+  }
+
+  fullModeBtn.addEventListener("click", function () {
+    setPapConsultationMode("full");
+  });
+
+  quickModeBtn.addEventListener("click", function () {
+    setPapConsultationMode("quick");
+  });
+
+  setPapConsultationMode("full");
+}
+
 // 🔥 INIT
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -14587,10 +15139,12 @@ window._uiInitialized = true;
 
 initResourceSelectionToggle();
 
-  // =====================================
-  // 1️⃣ UI DE BASE
-  // =====================================
-  initUI();
+// =====================================
+// 1️⃣ UI DE BASE
+// =====================================
+initUI();
+initPapConsultationModeToggle();
+initPapQuickOptionalBlocks();
 
   // =====================================
   // 2️⃣ UI CONDITIONNELLE (CRITIQUE)
@@ -14622,7 +15176,7 @@ initResourceSelectionToggle();
   document.getElementById("appVersionLabel").textContent = APP_VERSION;
 
 });
-
+            
 // =========================
 // 🧪 TESTS RAPIDES (TEMPORAIRE)
 // =========================
@@ -14641,15 +15195,15 @@ function testCMAP() {
   ];
 
 }
-
+          
 const form = document.getElementById('consultationForm');
 if (form) {
   form.addEventListener("submit", function(e) {
     e.preventDefault();
     e.stopPropagation();
   });
-}
-
+}          
+           
             document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", function () {
 
@@ -14663,7 +15217,7 @@ savedScrollPosition = window.scrollY;
     renderActiveMode();
   });
 });
-
+ 
 document.getElementById('downloadPdf')?.addEventListener('click', function (e) {
 
   e.preventDefault();
@@ -14700,7 +15254,7 @@ document.getElementById('downloadPdf')?.addEventListener('click', function (e) {
   }, 300);
 
 });
-
+        
 
 document.addEventListener("visibilitychange", function () {
 
@@ -14712,7 +15266,7 @@ document.addEventListener("visibilitychange", function () {
   }
 
 });
-
+      
         function getStadeMotivation() {
     const niveauActuel = document.querySelector('input[name="niveau_actuel"]:checked') ? document.querySelector('input[name="niveau_actuel"]:checked').value : '';
     if (niveauActuel === 'actif') {
@@ -14886,7 +15440,7 @@ phrase += ".";
   }
 
   return phrase;
-}
+} 
         function buildMotivationPatient(model) {
 
   const m = model.motivation;
@@ -14944,7 +15498,7 @@ phrase += ".";
   }
 
 }
-
+           
 function buildDecisionBloc(
   model,
   clinicalContext = null
@@ -15027,8 +15581,8 @@ function buildDecisionBloc(
   }
 
 return phrases.join(" ");
-}
-
+}    
+    
     function buildPrescription(model) {
 
 const isPatient = model.context === "patient";
@@ -15120,8 +15674,8 @@ const isPatient = model.context === "patient";
   }
 const crcElements = getSelectedCRC();
 const crcMode = document.querySelector('input[name="crc_mode"]:checked')?.value;
-const outputType = document.querySelector('input[name="output_type"]:checked')?.value || "medecin";
-
+const outputType = document.querySelector('input[name="output_type"]:checked')?.value || "medecin";                
+                
 const selectedPathos = document.querySelectorAll('.patho:checked');
 let pathoNames = [];
 
@@ -15156,14 +15710,14 @@ if (isPatient) {
 
   phrases.push(`${intro} : ${details}.`);
 }
-
+                
 if (phrases.length === 0) {
   return "Aucune prescription spécifique n’a été formalisée lors de cette consultation.";
 }
 
 return phrases.join(" ");
 }
-
+  
 function buildObjectivesBlock(model) {
 
 const objectifs =
@@ -15268,7 +15822,7 @@ function buildRecommendationsBlock() {
     });
 
 }
-
+        
 function copyAppLink() {
 
   const url = window.location.href;
@@ -15295,7 +15849,7 @@ function closeIOSWarning() {
     localStorage.setItem("iosWarningClosed", "true");
   } catch(e) {}
 }
-
+    
   function copyGuideLink() {
 
   const url = "https://zgqwa4.short.gy/guide-pap-pc";
@@ -15329,7 +15883,7 @@ document.addEventListener("click", () => {
             document.getElementById("confirmPrint")?.addEventListener("click", () => {
 
 });
-
+      
       document.addEventListener("toggle", function(e) {
   if (e.target.tagName === "DETAILS") {
 
@@ -15342,9 +15896,9 @@ document.addEventListener("click", () => {
     }
   }
 });
-
+      
                   </script>
-
+    
     <div id="identityModal" class="modal hidden">
   <div class="modal-content">
 <h3>
@@ -15400,7 +15954,7 @@ document.addEventListener("click", () => {
     🔄 Vérifier mise à jour
   </button>
 
-</div>
+</div>   
 <div id="infoModal" class="modal hidden">
   <div class="modal-content">
 
@@ -15476,8 +16030,8 @@ document.addEventListener("click", () => {
     </div>
 
   </div>
-</div>
-
+</div>    
+        
 <script>
 if ('serviceWorker' in navigator) {
 const BASE_PATH =
@@ -15491,9 +16045,8 @@ navigator.serviceWorker.register(
 );
 }
 </script>
-
+        
 <script src="reset.js"></script>
-
+        
 </body>
 </html>
-
