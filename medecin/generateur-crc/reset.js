@@ -106,6 +106,13 @@ if (nomPreview) {
             input.checked = false;
         });
 
+const mentionPatientResourcesInCRC =
+    document.getElementById("mentionPatientResourcesInCRC");
+
+if (mentionPatientResourcesInCRC) {
+    mentionPatientResourcesInCRC.checked = true;
+}
+
 // 3. Vider les champs liés à la consultation patient
 // Les coordonnées médecin sont conservées séparément et disposent
 // de leur propre bouton de réinitialisation.
@@ -272,7 +279,7 @@ const crcWarning =
 
 if (crcWarning) {
   crcWarning.classList.add("hidden");
-} 
+}
 
 // Reset complet du mode aérobie : FITT et Pas/jour
 const aerobieFittBlock =
@@ -353,7 +360,23 @@ if (typeof resetOrientationPanelAfterReset === "function") {
     resetOrientationPanelAfterReset();
 }
 
-// 16. Resynchroniser les résumés factuels après reset complet
+// 16. Reset des sélections patient de l’aide cognitive v2
+if (
+    typeof window.resetClinicalCognitivePatientSelectionV2 ===
+    "function"
+) {
+    window.resetClinicalCognitivePatientSelectionV2();
+}
+
+// 17. Retour à l’affichage contextuel de l’aide cognitive v2
+if (
+    typeof window.resetClinicalSituationsDisplayV2 ===
+    "function"
+) {
+    window.resetClinicalSituationsDisplayV2();
+}
+
+// 18. Resynchroniser les résumés factuels après reset complet
 if (typeof updatePapQuickOptionalSummaries === "function") {
     updatePapQuickOptionalSummaries();
 }

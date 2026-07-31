@@ -11,14 +11,14 @@ const BASE_PATH =
   location.hostname === '127.0.0.1' ||
   location.hostname === 'localhost'
     ? ''
-    : '/PAP-Plateforme';
+    : '/PAP-Plateforme-dev';
 
 const manifestLink = document.createElement('link');
 manifestLink.rel = 'manifest';
 manifestLink.href =
   BASE_PATH === ''
     ? '/manifest.json'
-    : '/PAP-Plateforme/manifest.json';
+    : '/PAP-Plateforme-dev/manifest-dev.json';
 document.head.appendChild(manifestLink);
 </script>
 
@@ -50,25 +50,6 @@ document.head.appendChild(manifestLink);
    CRC – LISIBILITÉ GÉNÉRALE DU FORMULAIRE
 ========================= */
 
-.crc-container {
-  line-height: 1.45;
-  margin-top: 8px;
-}
-
-.crc-container label {
-  font-size: 15px;
-  margin-top: 6px;
-  margin-bottom: 6px;
-}
-
-/*
-  Ne pas réduire artificiellement les champs de saisie.
-  Les cases et radios conservent leurs règles dédiées.
-*/
-.crc-container input:not([type="checkbox"]):not([type="radio"]) {
-  transform: none;
-}
-    
 .modal {
   position: fixed;
   inset: 0;
@@ -167,26 +148,23 @@ document.head.appendChild(manifestLink);
 }
     
 .format-tabs {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-top: 25px;
 
   width: 100%;
+  box-sizing: border-box;
 }
     
-@media (min-width: 769px) {
-
-  .tab-btn {
-    flex: 1 1 0;
-  }
-
-}
-    
- /* ===== Onglets (comme version stable NON DEV) ===== */
+/* ===== Onglets (comme version stable NON DEV) ===== */
 
 .tab-btn {
-  flex: 1 1 calc(25% - 10px);
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  box-sizing: border-box;
+
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid #d1d5db;
@@ -198,7 +176,6 @@ document.head.appendChild(manifestLink);
   text-align: center;
   white-space: normal;
   font-size: 0.9rem;
-  min-height: 42px;
 
   -webkit-tap-highlight-color: transparent;
 }
@@ -206,7 +183,7 @@ document.head.appendChild(manifestLink);
 /* Ligne ordonnance : 2 boutons occupant toute la largeur */
 .format-tabs .tab-btn:nth-child(5),
 .format-tabs .tab-btn:nth-child(6) {
-  flex: 1 1 calc(50% - 10px);
+  grid-column: span 2;
 }
 
 /* état actif */
@@ -240,8 +217,13 @@ document.head.appendChild(manifestLink);
 
 @media (max-width: 768px) {
 
-  .tab-btn {
-    flex: 1 1 calc(50% - 10px);
+  .format-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .format-tabs .tab-btn:nth-child(5),
+  .format-tabs .tab-btn:nth-child(6) {
+    grid-column: auto;
   }
 
 }
@@ -1262,6 +1244,11 @@ Maladie respiratoire chronique
 
 </div>
 
+<div
+  id="clinicalCognitiveSafetyV2"
+  style="display:none; margin-top:14px;"
+></div>
+
 <div id="pathoHelpContainer" style="margin-top:10px;"></div>
 <div id="pathoCRContainer" style="margin-top:10px;"></div>
 
@@ -1367,14 +1354,14 @@ Apixaban 5 mg x2/j">
 <div class="pap-quick-section-heading">
   <h2>4/ Évaluation de l’activité physique</h2>
 
-  <button
-    type="button"
-    id="papQuickApDetailsToggle"
-    class="pap-quick-optional-toggle pap-quick-inline-toggle"
-    aria-expanded="false"
-  >
-    ▸ Compléter
-  </button>
+<button
+  type="button"
+  id="papQuickApDetailsToggle"
+  class="pap-quick-optional-toggle pap-quick-inline-toggle"
+  aria-expanded="false"
+>
+  ▸ Compléter
+</button>
 </div>
 
   <div class="sub-group pap-ap-sedentarite-block">
@@ -2422,86 +2409,7 @@ Apixaban 5 mg x2/j">
 
 <div class="form-group">
     
-<details
-  id="resourceSelectionBlock"
-  style="
-    display:none;
-    margin:10px 0 18px;
-    padding:9px 11px;
-    border:1px solid #dbeafe;
-    border-radius:10px;
-    background:#eff6ff;
-  "
->
- <summary
-  id="resourceSelectionSummary"
-  style="
-    cursor:pointer;
-    font-weight:700;
-    color:#1e3a5f;
-    list-style:none;
-    display:flex;
-    align-items:center;
-    gap:6px;
-  "
->
-  <span
-    id="resourceSelectionArrow"
-    aria-hidden="true"
-    style="
-      display:inline-block;
-      width:1em;
-      transition:transform 0.15s ease;
-      transform:rotate(0deg);
-    "
-  >
-    ▶
-  </span>
 
-  <span id="resourceSelectionSummaryText">
-    📎 Ressources patient
-  </span>
-</summary>
-
-  <div
-    id="resourceSelectionContainer"
-    style="
-      margin-top:8px;
-      font-size:0.9rem;
-    "
-  ></div>
-
-  <div
-    style="
-      margin-top:8px;
-      padding-top:7px;
-      border-top:1px solid #dbeafe;
-      color:#475569;
-      font-size:0.84rem;
-      line-height:1.35;
-    "
-  >
-    Les ressources cochées seront ajoutées à la version patient
-    et à l’ordonnance.
-  </div>
-
-  <label
-    style="
-      display:block;
-      margin-top:8px;
-      font-size:0.88rem;
-      line-height:1.3;
-    "
-  >
-    <input
-      type="checkbox"
-      id="mentionPatientResourcesInCRC"
-      checked
-      style="vertical-align:middle;"
-    >
-    Mentionner leur transmission dans le compte rendu
-  </label>
-</details>
 
 <div class="form-group">
 
@@ -2577,24 +2485,30 @@ Commentaires complémentaires (facultatif) :
 
 <div class="form-group">
 
-<h2>9/ Précautions / limitations</h2>
+<div
+  class="pap-quick-section-heading"
+  id="apaLimitationsCompact"
+>
+  <h2>9/ Précautions / limitations</h2>
+
+  <span
+    id="apaLimitationsCompactText"
+    class="pap-quick-status-summary"
+  >
+    Aucune sélectionnée
+  </span>
+
+<button
+  type="button"
+  id="toggleApaLimitationsPanel"
+  class="pap-quick-optional-toggle pap-quick-inline-toggle pap-always-visible-toggle"
+  aria-expanded="false"
+>
+  ▸ Compléter
+</button>
+</div>
 
 <div class="sub-group">
-
-<div
-  class="apa-limitations-compact"
-  id="apaLimitationsCompact"
-  style="cursor:pointer;"
->
-  <div>
-    <strong>Limitations / adaptations APA :</strong>
-    <span id="apaLimitationsCompactText">Aucune sélectionnée</span>
-  </div>
-
-  <button type="button" id="toggleApaLimitationsPanel">
-    Configurer
-  </button>
-</div>
 
 <div id="apaLimitationsPanel" class="apa-limitations-panel" hidden>
 
@@ -2790,23 +2704,34 @@ placeholder="Préciser..."
 </div>
 
 <div class="form-group">
-<h2>10/ Prescription</h2>
+<h2>10/ Prescription d’activité physique</h2>
 
-<div id="pathoRulesBlock" style="
-  margin:20px 0;
-  padding:12px;
-  border:1px solid #e5e7eb;
-  border-radius:10px;
-  background:#fefce8;
-">
+<div
+  id="clinicalSituationsFloatingHostV2"
+  class="pap-clinical-situations-floating-host"
+  hidden
+  aria-hidden="true"
+></div>
 
-  <strong>⚙️ Repères de prescription selon les pathologies</strong>
+<div
+  id="clinicalCognitivePrescriptionGeneralV2"
+  class="pap-cognitive-ux-host pap-cognitive-ux-local-host"
+  style="display:none;"
+></div>
 
-  <div id="pathoRulesContainer" style="margin-top:10px; font-size:0.9rem;">
-    Aucune pathologie sélectionnée.
-  </div>
+<!-- Fallback temporaire du rendu groupé V2 -->
+<div
+  id="clinicalCognitivePrescriptionV2"
+  class="pap-cognitive-ux-host"
+  style="display:none; margin:16px 0;"
+></div>
 
-</div>
+<div
+  id="clinicalCognitiveExperimentalV2"
+  class="pap-cognitive-ux-host pap-cognitive-ux-preview"
+  hidden
+  aria-hidden="true"
+></div>
 
 <div style="margin-bottom:18px;">
 
@@ -2911,18 +2836,6 @@ placeholder="Préciser..."
 
 <div
   style="
-    margin-top:12px;
-    margin-bottom:12px;
-    font-weight:700;
-    font-size:1rem;
-    color:#1f2937;
-  "
->
-Prescription d’activité physique
-</div>
-
-<div
-  style="
     margin:4px 0 18px 0;
     padding:8px 10px;
     border:1px solid #e5e7eb;
@@ -2961,12 +2874,25 @@ Prescription d’activité physique
 
 </div>
 
+<div class="pap-prescription-subtitle">
+  Activités prescrites
+</div>
+
 <!-- ================= AEROBIE ================= -->
 <div class="sub-group">
 
-  <h3>Une ordonnance d’AP aérobie :</h3>
+<h3 class="pap-prescription-item-title">AP aérobie :</h3>
 
-  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+<div
+  id="clinicalCognitiveEnduranceV2"
+  class="pap-cognitive-ux-host pap-cognitive-ux-local-host"
+  style="display:none;"
+></div>
+
+<div
+  class="pap-prescription-option-row"
+  style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;"
+>
 
     <label class="inline-option" style="display:flex; align-items:center; gap:6px;">
    <input type="radio" name="mode_aerobie" value="fitt">
@@ -3057,9 +2983,18 @@ Prescription d’activité physique
 
 <!-- ================= RENFORCEMENT ================= -->
 <div class="sub-group">
-  <h3>Renforcement musculaire :</h3>
+<h3 class="pap-prescription-item-title">Renforcement musculaire :</h3>
 
-  <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+<div
+  id="clinicalCognitiveStrengthV2"
+  class="pap-cognitive-ux-host pap-cognitive-ux-local-host"
+  style="display:none;"
+></div>
+
+<div
+  class="pap-prescription-option-row"
+  style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;"
+>
     <label class="inline-option" style="display:flex; align-items:center; gap:6px;">
     <input type="radio" name="renforcement_musculaire" id="renforcement_musculaire" value="oui">
       Oui
@@ -3100,9 +3035,15 @@ Prescription d’activité physique
   </div>
 </div>
 
+<div
+  id="clinicalCognitiveOtherActivityV2"
+  class="pap-cognitive-ux-host pap-cognitive-ux-local-host"
+  style="display:none;"
+></div>
+
 <!-- ================= SOUPLESSE ================= -->
 <div class="sub-group">
-  <h3>Travail de souplesse et mobilité :</h3>
+<h3 class="pap-prescription-item-title">Souplesse et mobilité :</h3>
 
   <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
     <label class="inline-option" style="display:flex; align-items:center; gap:6px;">
@@ -3148,7 +3089,7 @@ Prescription d’activité physique
 
 <!-- ================= EQUILIBRE ================= -->
 <div class="sub-group">
-  <h3>Travail de l'équilibre :</h3>
+<h3 class="pap-prescription-item-title">Équilibre :</h3>
 
   <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
     <label class="inline-option" style="display:flex; align-items:center; gap:6px;">
@@ -3195,49 +3136,45 @@ Prescription d’activité physique
 
 </div>
 
-<!-- ================= ORIENTATION ========= -->
-<div
-  style="
-    margin-top:18px;
-    margin-bottom:12px;
-    padding-top:10px;
-    border-top:1px solid #e5e7eb;
-    font-weight:700;
-    font-size:1rem;
-    color:#1f2937;
-  "
->
-Orientation / encadrement
+<!-- ================= CADRE DE REALISATION ========= -->
+
+<div class="pap-prescription-subtitle pap-orientation-heading">
+
+<span>Orientation / encadrement</span>
+
+  <span
+    id="orientationApaStatusSummary"
+    class="pap-quick-status-summary"
+  >
+    Autonomie
+  </span>
+
+  <button
+    type="button"
+    id="orientationApaToggleButton"
+    class="pap-quick-optional-toggle pap-quick-inline-toggle pap-always-visible-toggle"
+    aria-expanded="false"
+  >
+    ▸ Compléter
+  </button>
+
 </div>
 
-<div class="sub-group">
+<div
+  id="clinicalCognitiveOrientationV2"
+  class="pap-cognitive-ux-host pap-cognitive-ux-local-host"
+  style="display:none; margin-top:8px; margin-bottom:12px;"
+></div>
 
-<label
-  style="
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom:8px;
-    cursor:pointer;
-  "
->
+<div class="sub-group">
 
 <input
   type="checkbox"
   id="orientation_ap_toggle"
+  class="pap-hidden-state-input"
+  tabindex="-1"
+  aria-hidden="true"
 >
-
-<span
-  style="
-    font-weight:700;
-    font-size:1rem;
-    color:#1f2937;
-  "
->
-Orientation AP spécifique (optionnel)
-</span>
-
-</label>
 
 <div
   id="orientation_ap_subgroup"
@@ -3583,22 +3520,122 @@ Commentaire complémentaire pour le professionnel encadrant — APA, kinésithé
 </div>
 </div>
 
-<!-- ================= FICHES ================= -->
-<div
-  style="
-    margin-top:18px;
-    margin-bottom:12px;
-    padding-top:10px;
-    border-top:1px solid #e5e7eb;
-    font-weight:700;
-    font-size:1rem;
-    color:#1f2937;
-  "
->
-Ressources / fiches AP
+
+<div class="pap-prescription-subtitle">
+  Informations et ressources pour le patient
 </div>
 
-  <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap;">
+<div
+  id="clinicalCognitivePatientV2"
+  class="pap-cognitive-ux-host"
+  style="display:none; margin:10px 0 16px;"
+></div>
+
+<div
+  id="selectedPatientMessagesPreviewV2"
+  class="pap-selected-patient-messages-preview"
+  hidden
+  aria-hidden="true"
+></div>
+
+<!-- ================= FICHES ================= -->
+<div
+  class="pap-patient-content-subtitle"
+  style="
+    margin:8px 0 8px 14px;
+    font-weight:600;
+    color:#005bbb;
+    font-size:1rem;
+  "
+>
+  Ressources complémentaires remises
+</div>
+
+<details
+  id="resourceSelectionBlock"
+  style="
+    display:none;
+    margin:10px 0 18px;
+    padding:9px 11px;
+    border:1px solid #dbeafe;
+    border-radius:10px;
+    background:#eff6ff;
+  "
+>
+ <summary
+  id="resourceSelectionSummary"
+  style="
+    cursor:pointer;
+    font-weight:700;
+    color:#1e3a5f;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  "
+>
+  <span
+    id="resourceSelectionArrow"
+    aria-hidden="true"
+    style="
+      display:inline-block;
+      width:1em;
+      transition:transform 0.15s ease;
+      transform:rotate(0deg);
+    "
+  >
+    ▶
+  </span>
+
+  <span id="resourceSelectionSummaryText">
+    📎 Ressources patient
+  </span>
+</summary>
+
+  <div
+    id="resourceSelectionContainer"
+    style="
+      margin-top:8px;
+      font-size:0.9rem;
+    "
+  ></div>
+
+  <div
+    style="
+      margin-top:8px;
+      padding-top:7px;
+      border-top:1px solid #dbeafe;
+      color:#475569;
+      font-size:0.84rem;
+      line-height:1.35;
+    "
+  >
+    Les ressources cochées seront ajoutées à la version patient
+    et à l’ordonnance.
+  </div>
+
+  <label
+    style="
+      display:block;
+      margin-top:8px;
+      font-size:0.88rem;
+      line-height:1.3;
+    "
+  >
+    <input
+      type="checkbox"
+      id="mentionPatientResourcesInCRC"
+      checked
+      style="vertical-align:middle;"
+    >
+    Mentionner leur transmission dans le compte rendu
+  </label>
+</details>
+
+<div style="margin-left:24px; margin-top:10px; margin-bottom:6px;">
+  Autres fiches d’information sur l’activité physique remises au patient
+</div>
+  <div style="display:flex; align-items:center; gap:15px; flex-wrap:wrap; margin-left:22px;">
 
     <label class="inline-option" style="display:flex; align-items:center; gap:6px;">
       <input type="radio" name="fiches_promotion" value="oui">
@@ -3612,6 +3649,13 @@ Ressources / fiches AP
 
   </div>
 </div>
+
+<div
+  id="clinicalCognitiveReferenceV2"
+  class="pap-cognitive-ux-host"
+  style="display:none; margin:16px 0;"
+></div>
+
 </div>
 
             <div class="form-group">
@@ -3623,7 +3667,7 @@ Ressources / fiches AP
   <h2>11/ Date du courrier (facultatif, si laissée vide = aujourd'hui) :</h2>
   <input type="date" name="date_courrier">
             </div>
-    
+
 </form>
 
 <div class="action-buttons">
@@ -3795,6 +3839,23 @@ Ressources / fiches AP
 <script src="../../core/prescriptionRenderer.js"></script>
 
 <script src="../../core/clinical-context/context-schema.js"></script>
+
+<script src="../../core/clinical-context/clinical-knowledge-schema.js"></script>
+<script src="../../core/clinical-context/pathology-registry.js"></script>
+<script src="../../core/clinical-context/clinical-situation-registry.js"></script>
+<script src="../../core/clinical-context/evidence-source-registry.js"></script>
+<script src="../../data/clinical-knowledge/generated/pathology-knowledge-registry.generated.js"></script>
+<script src="../../core/clinical-context/clinical-knowledge-parity.js"></script>
+<script src="../../core/clinical-context/clinical-knowledge-validation.js"></script>
+<script src="../../core/clinical-context/computeClinicalContextV2.js"></script>
+<script src="../../core/clinical-context/projectClinicalCognitiveUx.js"></script>
+<script src="../../core/clinical-context/buildClinicalCognitiveUxViewModel.js"></script>
+<script src="../../core/clinical-context/buildSelectedClinicalCognitivePatientMessages.js"></script>
+<script src="../../core/clinical-context/buildClinicalCognitiveClinicianMessages.js"></script>
+<script src="../../core/clinical-context/renderClinicalCognitiveMessageHtml.js"></script>
+<script src="../../core/clinical-context/renderClinicalCognitiveClinicianMessagesPreviewHtml.js"></script>
+<script src="../../core/clinical-context/renderClinicalCognitiveUxHtml.js"></script>
+
 <script src="../../core/clinical-context/resource-registry.js"></script>
 <script src="../../core/clinical-context/medication-vigilance-registry.js"></script>
 <script src="../../core/clinical-context/computeClinicalContext.js"></script>
@@ -3804,6 +3865,32 @@ Ressources / fiches AP
 /* =====================================
 1. VARIABLES GLOBALES ==================
 ===================================== */
+const ENABLE_CLINICAL_COGNITIVE_UX_PREVIEW =
+  false;
+
+const ENABLE_CLINICAL_COGNITIVE_UX_SPLIT_PREVIEW =
+  true;
+
+const ENABLE_SELECTED_PATIENT_MESSAGES_PREVIEW_V2 =
+  false;
+
+const ENABLE_CLINICIAN_MESSAGES_PREVIEW_V2 =
+  false;
+
+const ENABLE_SELECTED_PATIENT_MESSAGES_DOCUMENT_V2 =
+  true;
+
+const clinicalCognitivePatientSelectionState =
+  new Map();
+
+let clinicalCognitivePatientSelectionMode =
+  "some";
+
+let clinicalCognitivePatientDocumentDestination =
+  "allReportsAndPatient";
+
+let showAllClinicalSituations = false;
+
 const consultationState = {
   reportGenerated: false,
   reportDirty: false
@@ -5627,137 +5714,1632 @@ function initMedicationApaPanel() {
   updateMedicationApaPanel();
 }
 
-function updatePathoRules() {
+// ============================================================
+// PROTOTYPE UX — AIDE COGNITIVE CLINIQUE V2
+//
+// Prototype visible HTA / DT2 / BPCO.
+// Aucun impact sur les sorties documentaires.
+// Aucun état clinique n'est modifié.
+// ============================================================
 
-  const container = document.getElementById("pathoRulesContainer");
-  if (!container) return;
+function escapeClinicalCognitiveHtml(value = "") {
 
-  const selectedPathos = document.querySelectorAll('.patho:checked');
-
-  // 🔒 sécurité
-if (selectedPathos.length === 0) {
-  container.innerHTML =
-    "Aucune pathologie sélectionnée.";
-
-  updateResourceSelection();
-  return;
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
-  let html = "";
+function buildClinicalCognitiveMessageHtml(
+  projection,
+  message
+) {
 
-  selectedPathos.forEach(p => {
+  let messageHtml =
+    escapeClinicalCognitiveHtml(message);
 
-    const data = PATHO_DATA[p.value];
-    if (!data) return;
+  const knowledgeItemId =
+    projection?.knowledgeItemId || "";
 
-    html += `
-   <details
-  class="pap-patho-rule-details"
-  style="margin-bottom:15px;border-left:4px solid #6366f1;background:#f8fafc;border-radius:8px;padding:10px;"
-  ${document.body.classList.contains("pap-quick-mode") ? "" : "open"}
->
+  const goldUrl =
+    "http://medicalcul.free.fr/goldbpco.html";
 
-<summary class="pap-patho-rule-summary" style="
-  cursor:pointer;
-  font-weight:700;
-  font-size:1.08em;
-  color:#312e81;
-  padding:4px 0;
-">
-  ${data.titre}
-</summary>
+  const buildGoldLink = label => `
+    <a
+      href="${goldUrl}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >${escapeClinicalCognitiveHtml(label)}</a>
+  `;
 
-<div style="margin-top:10px;">
 
-         <strong>🔎 Situations particulières</strong><br>
-        ${data.situations?.map(s => `• ${s}`).join("<br>") || ""}<br><br>
-        
-        <strong>🔧 Adaptations prescription</strong><br>
-       ${data.adaptations?.map(a => `• ${a}`).join("<br>") || ""}<br><br>
+  // ----------------------------------------------------------
+  // BPCO — GOLD III-IV
+  // ----------------------------------------------------------
 
-        <strong>⚙️ Points de vigilance</strong><br>
-${data.regles?.map(r => `• ${r}`).join("<br>") || ""}
+if (
+  knowledgeItemId ===
+  "bpco-guidance-gold-3-4-001"
+) {
 
-<br>
-<strong style="display:block; margin-top:6px;">
-  🧾 Messages patient.e
-</strong>
+  const infoText =
+    "Persistance d’une dyspnée invalidante malgré traitement optimal, " +
+    "mMRC ≥2, VEMS <50 %, exacerbations fréquentes (>1/an), " +
+    "désaturation mal contrôlée, HTAP, " +
+    "comorbidité cardiovasculaire ou métabolique.";
 
-<div style="display:flex; gap:10px; align-items:center; margin:2px 0; font-size:0.9em; flex-wrap:wrap;">
+  const infoButton = `
+    <button
+      type="button"
+      class="info-trigger info-hitbox"
+      data-info="${escapeClinicalCognitiveHtml(
+        infoText
+      )}"
+    >
+      <span class="info-icon">i</span>
+    </button>
+  `;
 
-  <label style="margin:0;">
-    <input type="radio" name="crc_detail_${p.value}" value="simple">
-    Tous
-  </label>
+  messageHtml =
+    messageHtml.replace(
+      "GOLD III-IV",
+      buildGoldLink("GOLD III-IV")
+    );
 
-  <label style="margin:0;">
-    <input type="radio" name="crc_detail_${p.value}" value="detail" checked>
-    Certains
-  </label>
+  messageHtml =
+    messageHtml.replace(
+      "(= ≥ 1 des critères suivants : )",
+      `(= ≥ 1 des critères suivants : ${infoButton})`
+    );
+}
 
-  <label style="margin:0;">
-    <input type="radio" name="crc_detail_${p.value}" value="none">
-    Aucun
-  </label>
 
-</div>
+  // ----------------------------------------------------------
+  // BPCO — GOLD II
+  // ----------------------------------------------------------
 
-<div style="display:flex; gap:10px; align-items:center; margin:2px 0; font-size:0.9em;">
+  if (
+    knowledgeItemId ===
+    "bpco-guidance-gold-2-001"
+  ) {
 
-  <label style="margin:0;">
-    <input type="radio" name="crc_mode_${p.value}" value="both" checked>
-    Intégrer à tous les CRC
-  </label>
+    messageHtml =
+      messageHtml
+        .replace(
+          "GOLD II",
+          buildGoldLink("GOLD II")
+        )
+        .replace(
+          "GOLD I",
+          buildGoldLink("GOLD I")
+        );
+  }
 
-  <label style="margin:0;">
-    <input type="radio" name="crc_mode_${p.value}" value="patient">
-    À la version patient
-  </label>
 
-</div>
+  // ----------------------------------------------------------
+  // BPCO — GOLD I
+  // ----------------------------------------------------------
 
-<div id="crcContainer_${p.value}" class="crc-container">
+  if (
+    knowledgeItemId ===
+    "bpco-guidance-gold-1-001"
+  ) {
 
-<div class="crc-simple">
-<em>Tous les éléments seront intégrés automatiquement.</em>
-</div>
+    messageHtml =
+      messageHtml.replace(
+        "GOLD I",
+        buildGoldLink("GOLD I")
+      );
+  }
 
-<div class="crc-detail" style="display:none;">
-${(data.crc || []).map(c => `
-<label style="display:block; margin:1px 0; line-height:1.2;">
-<input type="checkbox" class="crc-item" value="${c}" style="vertical-align:middle;"
-${data.crc_default && data.crc_default.includes(c) ? "checked" : ""}>
-${c}
-</label>
-`).join("")}
-</div>
 
-</div>
-</details>
-    `;
+  return messageHtml;
+}
+
+function getClinicalCognitivePathologyLabel(
+  pathologyId
+) {
+
+  const labels = {
+    hta: "HTA",
+    dt2: "DT2",
+    bpco: "BPCO"
+  };
+
+  return (
+    labels[pathologyId] ||
+    String(pathologyId || "")
+      .toUpperCase()
+  );
+}
+
+
+function buildClinicalCognitivePathologyBadges(
+  projection,
+  activePathologies
+) {
+
+  if (
+    !Array.isArray(activePathologies) ||
+    activePathologies.length < 2
+  ) {
+    return "";
+  }
+
+
+  const knowledgeItem =
+    Array.isArray(
+      PATHOLOGY_KNOWLEDGE_REGISTRY
+    )
+      ? PATHOLOGY_KNOWLEDGE_REGISTRY
+          .find(item =>
+            item?.id ===
+            projection?.knowledgeItemId
+          )
+      : null;
+
+
+  const itemPathologies =
+    knowledgeItem
+      ?.context
+      ?.pathologiesAny;
+
+
+  if (
+    !Array.isArray(itemPathologies)
+  ) {
+    return "";
+  }
+
+
+  const relevantPathologies =
+    itemPathologies
+      .filter(pathologyId =>
+        activePathologies.includes(
+          pathologyId
+        )
+      );
+
+
+  if (
+    relevantPathologies.length === 0
+  ) {
+    return "";
+  }
+
+
+  return `
+    <span class="pap-cognitive-origin-badges">
+      ${relevantPathologies
+        .map(pathologyId => `
+          <span class="pap-cognitive-origin-badge">
+            ${escapeClinicalCognitiveHtml(
+              getClinicalCognitivePathologyLabel(
+                pathologyId
+              )
+            )}
+          </span>
+        `)
+        .join("")}
+    </span>
+  `;
+}
+
+function buildPrototypeClinicalModelV2() {
+
+  const pathologies =
+    Array.from(
+      document.querySelectorAll(
+        ".patho:checked"
+      )
+    )
+      .map(input => input.value)
+      .filter(Boolean);
+
+  return {
+    patient: {
+      pathologies
+    }
+  };
+}
+
+function buildClinicalCognitivePatientSelectionById(
+  cognitiveUxViewModel
+) {
+
+  const patientItems =
+    Array.isArray(
+      cognitiveUxViewModel
+        ?.patient
+        ?.items
+    )
+      ? cognitiveUxViewModel.patient.items
+      : [];
+
+  const selectionById = {};
+
+  patientItems.forEach(item => {
+
+    const knowledgeItemId =
+      String(
+        item?.knowledgeItemId ||
+        item?.id ||
+        ""
+      ).trim();
+
+    if (!knowledgeItemId) {
+      return;
+    }
+
+    if (
+      !clinicalCognitivePatientSelectionState
+        .has(knowledgeItemId)
+    ) {
+
+      clinicalCognitivePatientSelectionState.set(
+        knowledgeItemId,
+        item
+          ?.selection
+          ?.defaultSelected === true
+      );
+    }
+
+    selectionById[knowledgeItemId] =
+      clinicalCognitivePatientSelectionState
+        .get(knowledgeItemId) === true;
 
   });
 
-  container.innerHTML = html;
+  return selectionById;
+}
 
-container.innerHTML += `
-  <div style="
-    margin-top:20px;
-    padding-top:10px;
-    border-top:1px solid #e5e7eb;
-    text-align:center;
-    font-size:0.9em;
-  ">
-    <a href="https://www.has-sante.fr/jcms/c_2876862/fr/consultation-et-prescription-medicale-d-activite-physique-a-des-fins-de-sante"
-       target="_blank"
-       style="color:#2563eb;text-decoration:underline;">
+
+function resetClinicalCognitivePatientSelectionV2() {
+
+  clinicalCognitivePatientSelectionState.clear();
+
+  clinicalCognitivePatientSelectionMode =
+    "some";
+
+  clinicalCognitivePatientDocumentDestination =
+    "allReportsAndPatient";
+
+  const emptySelectionResult = {
+    groups: [],
+    selectedItemIds: [],
+    availablePathologyIds: []
+  };
+
+  window.PAP_SELECTED_PATIENT_MESSAGES_V2 =
+    emptySelectionResult;
+
+  if (
+    typeof renderClinicalCognitiveAidV2 ===
+    "function"
+  ) {
+    renderClinicalCognitiveAidV2();
+  } else if (
+    typeof renderSelectedPatientMessagesPreviewV2 ===
+    "function"
+  ) {
+    renderSelectedPatientMessagesPreviewV2(
+      emptySelectionResult
+    );
+  }
+
+  return emptySelectionResult;
+}
+
+
+window.resetClinicalCognitivePatientSelectionV2 =
+  resetClinicalCognitivePatientSelectionV2;
+
+function resetClinicalSituationsDisplayV2() {
+
+  showAllClinicalSituations = false;
+
+  if (
+    typeof renderClinicalCognitiveAidV2 ===
+    "function"
+  ) {
+    renderClinicalCognitiveAidV2();
+  }
+
+  return showAllClinicalSituations;
+}
+
+window.resetClinicalSituationsDisplayV2 =
+  resetClinicalSituationsDisplayV2;
+
+function escapeSelectedPatientMessagesPreviewHtml(
+  value
+) {
+
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+
+function renderSelectedPatientMessagesPreviewV2(
+  selectedPatientMessages
+) {
+
+  const previewContainer =
+    document.getElementById(
+      "selectedPatientMessagesPreviewV2"
+    );
+
+  if (!previewContainer) {
+    return;
+  }
+
+  const previewEnabled =
+    ENABLE_SELECTED_PATIENT_MESSAGES_PREVIEW_V2 ===
+    true;
+
+  if (!previewEnabled) {
+
+    previewContainer.innerHTML = "";
+    previewContainer.hidden = true;
+
+    previewContainer.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    return;
+  }
+
+  const groups =
+    Array.isArray(
+      selectedPatientMessages?.groups
+    )
+      ? selectedPatientMessages.groups
+      : [];
+
+  const groupsHtml =
+    groups
+      .map(group => {
+
+        const pathologyId =
+          String(
+            group?.pathologyId || ""
+          ).trim();
+
+        const pathologyLabel =
+          typeof getPatientPathologyShortLabel ===
+          "function"
+            ? getPatientPathologyShortLabel(
+                pathologyId
+              )
+            : pathologyId;
+
+        const items =
+          Array.isArray(group?.items)
+            ? group.items
+            : [];
+
+        const itemsHtml =
+          items
+            .map(item => {
+
+              const message =
+                String(
+                  item?.message || ""
+                ).trim();
+
+              if (!message) {
+                return "";
+              }
+
+              return `
+<li>
+  ${escapeSelectedPatientMessagesPreviewHtml(
+    message
+  )}
+</li>
+              `;
+
+            })
+            .filter(Boolean)
+            .join("");
+
+        if (!itemsHtml) {
+          return "";
+        }
+
+        return `
+<section
+  class="pap-selected-patient-messages-preview-group"
+  data-pathology-id="${escapeSelectedPatientMessagesPreviewHtml(
+    pathologyId
+  )}"
+>
+  <h5>
+    ${escapeSelectedPatientMessagesPreviewHtml(
+      pathologyLabel
+    )}
+  </h5>
+
+  <ul>
+    ${itemsHtml}
+  </ul>
+</section>
+        `;
+
+      })
+      .filter(Boolean)
+      .join("");
+
+  previewContainer.innerHTML = `
+<div class="pap-selected-patient-messages-preview-inner">
+
+  <div class="pap-selected-patient-messages-preview-heading">
+    Aperçu du futur bloc patient
+  </div>
+
+  <p class="pap-selected-patient-messages-preview-note">
+    Prévisualisation technique uniquement — aucun effet sur les documents générés.
+  </p>
+
+  ${
+    groupsHtml ||
+    `
+    <p class="pap-selected-patient-messages-preview-empty">
+      Aucun message patient sélectionné.
+    </p>
+    `
+  }
+
+</div>
+  `;
+
+  previewContainer.hidden = false;
+
+  previewContainer.setAttribute(
+    "aria-hidden",
+    "false"
+  );
+}
+
+function updateSelectedClinicalCognitivePatientMessagesV2(
+  cognitiveUxViewModel,
+  patientSelectionById,
+  activePathologies
+) {
+
+  const emptySelectionResult = {
+    groups: [],
+    selectedItemIds: [],
+    availablePathologyIds: []
+  };
+
+  if (
+    typeof
+      buildSelectedClinicalCognitivePatientMessages !==
+    "function"
+  ) {
+
+    window.PAP_SELECTED_PATIENT_MESSAGES_V2 =
+      emptySelectionResult;
+
+    return emptySelectionResult;
+  }
+
+  const selectedPatientMessages =
+    buildSelectedClinicalCognitivePatientMessages(
+      cognitiveUxViewModel,
+      patientSelectionById,
+      activePathologies
+    );
+
+  const normalizedResult = {
+    groups:
+      Array.isArray(
+        selectedPatientMessages?.groups
+      )
+        ? selectedPatientMessages.groups
+        : [],
+
+    selectedItemIds:
+      Array.isArray(
+        selectedPatientMessages?.selectedItemIds
+      )
+        ? selectedPatientMessages.selectedItemIds
+        : [],
+
+    availablePathologyIds:
+      Array.isArray(
+        selectedPatientMessages
+          ?.availablePathologyIds
+      )
+        ? selectedPatientMessages
+            .availablePathologyIds
+        : []
+  };
+
+  window.PAP_SELECTED_PATIENT_MESSAGES_V2 =
+    normalizedResult;
+
+  renderSelectedPatientMessagesPreviewV2(
+    normalizedResult
+  );
+
+  return normalizedResult;
+}
+
+function buildClinicalSituationsToggleHtml(
+  cognitiveUxViewModel
+) {
+  const clinicianSections =
+    Array.isArray(
+      cognitiveUxViewModel?.clinician
+    )
+      ? cognitiveUxViewModel.clinician
+      : [];
+
+  const clinicianCheckCount =
+    clinicianSections.reduce(
+      function(total, section) {
+
+        const items =
+          Array.isArray(section?.items)
+            ? section.items
+            : [];
+
+        return total +
+          items.filter(function(item) {
+            return (
+              item?.condition?.type ===
+              "clinicianCheck" &&
+              Boolean(
+                String(
+                  item?.messages
+                    ?.clinician || ""
+                ).trim()
+              )
+            );
+          }).length;
+      },
+      0
+    );
+
+  if (clinicianCheckCount === 0) {
+    return "";
+  }
+
+  const buttonLabel =
+    showAllClinicalSituations
+      ? "Masquer les repères à vérifier"
+      : "Afficher les repères à vérifier";
+
+  const clinicianCheckCountLabel =
+    clinicianCheckCount === 1
+      ? "1 repère à vérifier"
+      : `${clinicianCheckCount} repères à vérifier`;
+
+  return `
+<div class="pap-clinical-situations-toggle">
+  <button
+    type="button"
+    class="pap-clinical-situations-toggle-button"
+    aria-pressed="${String(
+      showAllClinicalSituations
+    )}"
+    aria-label="${buttonLabel} — ${clinicianCheckCountLabel}"
+  >
+    <span>
+      ${buttonLabel}
+    </span>
+
+    <span
+      class="pap-clinical-situations-toggle-count"
+      title="${clinicianCheckCountLabel}"
+      aria-hidden="true"
+    >
+      ${clinicianCheckCount}
+    </span>
+  </button>
+
+  <div
+    class="pap-clinical-situations-general-reference"
+    style="
+      margin-top:5px;
+      padding-top:0;
+      text-align:center;
+      font-size:0.9em;
+    "
+  >
+    <a
+      href="https://www.has-sante.fr/jcms/c_2876862/fr/consultation-et-prescription-medicale-d-activite-physique-a-des-fins-de-sante"
+      target="_blank"
+      rel="noopener noreferrer"
+      style="
+        color:#2563eb;
+        text-decoration:underline;
+      "
+    >
       Recommandations HAS – activité physique - toutes pathologies chroniques
     </a>
   </div>
+</div>`;
+}
+
+function initClinicalCognitivePatientSelection() {
+
+  if (
+    window
+      ._clinicalCognitivePatientSelectionInitialized
+  ) {
+    return;
+  }
+
+  window
+    ._clinicalCognitivePatientSelectionInitialized =
+      true;
+
+  document.addEventListener(
+    "change",
+    function(event) {
+
+      const target =
+        event.target;
+
+      if (
+        !target ||
+        !target.classList
+      ) {
+        return;
+      }
+
+      const isPatientCheckbox =
+        target.classList.contains(
+          "pap-cognitive-ux-patient-checkbox"
+        );
+
+      const isPatientSelectionMode =
+        target.classList.contains(
+          "pap-cognitive-ux-patient-selection-mode-input"
+        );
+
+      const isPatientDocumentDestination =
+        target.classList.contains(
+          "pap-cognitive-ux-patient-document-destination-input"
+        );
+
+      if (
+        !isPatientCheckbox &&
+        !isPatientSelectionMode &&
+        !isPatientDocumentDestination
+      ) {
+        return;
+      }
+
+      const cognitiveUxViewModel =
+        window
+          .PAP_CLINICAL_COGNITIVE_VIEW_MODEL_V2;
+
+      if (isPatientCheckbox) {
+
+        if (
+          clinicalCognitivePatientSelectionMode !==
+          "some"
+        ) {
+          target.checked =
+            clinicalCognitivePatientSelectionMode ===
+            "all";
+
+          return;
+        }
+
+        const knowledgeItemId =
+          String(
+            target.dataset
+              ?.knowledgeItemId || ""
+          ).trim();
+
+        if (!knowledgeItemId) {
+          return;
+        }
+
+        clinicalCognitivePatientSelectionState.set(
+          knowledgeItemId,
+          target.checked === true
+        );
+
+      } else if (isPatientDocumentDestination) {
+
+        const destination =
+          String(
+            target.value || ""
+          ).trim();
+
+        clinicalCognitivePatientDocumentDestination =
+          destination === "patientOnly"
+            ? "patientOnly"
+            : "allReportsAndPatient";
+
+      } else {
+
+        const requestedSelectionMode =
+          String(
+            target.value || ""
+          ).trim();
+
+        clinicalCognitivePatientSelectionMode =
+          requestedSelectionMode === "all" ||
+          requestedSelectionMode === "none"
+            ? requestedSelectionMode
+            : "some";
+
+        const patientItems =
+          Array.isArray(
+            cognitiveUxViewModel
+              ?.patient
+              ?.items
+          )
+            ? cognitiveUxViewModel
+                .patient
+                .items
+            : [];
+
+        if (
+          clinicalCognitivePatientSelectionMode ===
+            "all" ||
+          clinicalCognitivePatientSelectionMode ===
+            "none"
+        ) {
+
+          const shouldSelect =
+            clinicalCognitivePatientSelectionMode ===
+            "all";
+
+          patientItems.forEach(function(item) {
+
+            const knowledgeItemId =
+              String(
+                item?.knowledgeItemId ||
+                item?.id ||
+                ""
+              ).trim();
+
+            const patientMessage =
+              String(
+                item
+                  ?.messages
+                  ?.patient || ""
+              ).trim();
+
+            if (
+              !knowledgeItemId ||
+              !patientMessage
+            ) {
+              return;
+            }
+
+            clinicalCognitivePatientSelectionState
+              .set(
+                knowledgeItemId,
+                shouldSelect
+              );
+
+          });
+
+        }
+
+        document
+          .querySelectorAll(
+            ".pap-cognitive-ux-patient-checkbox"
+          )
+          .forEach(function(checkbox) {
+
+            const knowledgeItemId =
+              String(
+                checkbox.dataset
+                  ?.knowledgeItemId || ""
+              ).trim();
+
+            if (!knowledgeItemId) {
+              return;
+            }
+
+            if (
+              clinicalCognitivePatientSelectionMode ===
+                "all" ||
+              clinicalCognitivePatientSelectionMode ===
+                "none"
+            ) {
+              checkbox.checked =
+                clinicalCognitivePatientSelectionState
+                  .get(knowledgeItemId) === true;
+            }
+
+            checkbox.disabled =
+              clinicalCognitivePatientSelectionMode !==
+              "some";
+
+          });
+
+      }
+
+      const patientSelectionById =
+        buildClinicalCognitivePatientSelectionById(
+          cognitiveUxViewModel
+        );
+
+      const activePathologies =
+        buildPrototypeClinicalModelV2()
+          ?.patient
+          ?.pathologies || [];
+
+      updateSelectedClinicalCognitivePatientMessagesV2(
+        cognitiveUxViewModel,
+        patientSelectionById,
+        activePathologies
+      );
+
+    }
+  );
+}
+
+function renderClinicalSituationsFloatingToggleV2(
+  toggleHtml
+) {
+
+  const floatingHost =
+    document.getElementById(
+      "clinicalSituationsFloatingHostV2"
+    );
+
+  if (!floatingHost) {
+    return false;
+  }
+
+  const normalizedHtml =
+    String(toggleHtml || "").trim();
+
+  const hasAvailableSituations =
+    Boolean(normalizedHtml);
+
+  floatingHost.innerHTML =
+    normalizedHtml;
+
+  floatingHost.hidden =
+    !hasAvailableSituations;
+
+  floatingHost.setAttribute(
+    "aria-hidden",
+    hasAvailableSituations
+      ? "false"
+      : "true"
+  );
+
+  return hasAvailableSituations;
+}
+
+
+function initClinicalSituationsToggle() {
+
+  if (
+    window
+      ._clinicalSituationsToggleInitialized
+  ) {
+    return;
+  }
+
+  window
+    ._clinicalSituationsToggleInitialized =
+      true;
+
+  document.addEventListener(
+    "click",
+    function(event) {
+
+      const button =
+        event.target?.closest?.(
+          ".pap-clinical-situations-toggle-button"
+        );
+
+      if (!button) {
+        return;
+      }
+
+      const previouslyOpenSectionIds =
+        new Set(
+          Array.from(
+            document.querySelectorAll(
+              ".pap-cognitive-ux-section-clinician[open][data-section-id]"
+            )
+          )
+            .map(function(section) {
+              return String(
+                section.dataset?.sectionId || ""
+              ).trim();
+            })
+            .filter(Boolean)
+        );
+
+      showAllClinicalSituations =
+        !showAllClinicalSituations;
+
+      renderClinicalCognitiveAidV2();
+
+      previouslyOpenSectionIds.forEach(
+        function(sectionId) {
+
+          const section =
+            document.querySelector(
+              `.pap-cognitive-ux-section-clinician[data-section-id="${CSS.escape(
+                sectionId
+              )}"]`
+            );
+
+          if (section) {
+            section.open = true;
+          }
+
+        }
+      );
+
+      if (showAllClinicalSituations) {
+
+        document
+          .querySelectorAll(
+            ".pap-cognitive-ux-section-clinician"
+          )
+          .forEach(function(section) {
+
+            if (
+              section.querySelector(
+                ".pap-cognitive-ux-clinician-check"
+              )
+            ) {
+              section.open = true;
+            }
+
+          });
+
+      }
+
+    }
+  );
+}
+
+function renderClinicalCognitiveAidV2() {
+
+  const safetyContainer =
+    document.getElementById(
+      "clinicalCognitiveSafetyV2"
+    );
+
+  const prescriptionContainer =
+    document.getElementById(
+      "clinicalCognitivePrescriptionV2"
+    );
+
+  const prescriptionGeneralContainer =
+    document.getElementById(
+      "clinicalCognitivePrescriptionGeneralV2"
+    );
+
+  const enduranceContainer =
+    document.getElementById(
+      "clinicalCognitiveEnduranceV2"
+    );
+
+  const strengthContainer =
+    document.getElementById(
+      "clinicalCognitiveStrengthV2"
+    );
+
+  const otherActivityContainer =
+    document.getElementById(
+      "clinicalCognitiveOtherActivityV2"
+    );
+
+  const orientationContainer =
+    document.getElementById(
+      "clinicalCognitiveOrientationV2"
+    );
+
+  const patientContainer =
+    document.getElementById(
+      "clinicalCognitivePatientV2"
+    );
+
+  const referenceContainer =
+    document.getElementById(
+      "clinicalCognitiveReferenceV2"
+    );
+
+
+  if (
+    !safetyContainer ||
+    !prescriptionContainer ||
+    !patientContainer ||
+    !referenceContainer
+  ) {
+
+    renderClinicalSituationsFloatingToggleV2(
+      ""
+    );
+
+    return;
+  }
+
+
+  if (
+    typeof computeClinicalContextV2 !==
+    "function"
+  ) {
+
+    renderClinicalSituationsFloatingToggleV2(
+      ""
+    );
+
+    return;
+  }
+
+
+  const prototypeModel =
+    buildPrototypeClinicalModelV2();
+
+  const activePathologies =
+    prototypeModel
+      ?.patient
+      ?.pathologies || [];
+
+  const isQuickMode =
+    document.body.classList.contains(
+      "pap-quick-mode"
+    );
+
+  const clinicalContextV2 =
+    computeClinicalContextV2(
+      prototypeModel
+    );
+
+
+  const cognitiveUxProjection =
+    typeof projectClinicalCognitiveUx ===
+    "function"
+      ? projectClinicalCognitiveUx(
+          clinicalContextV2
+        )
+      : null;
+
+  window.PAP_CLINICAL_COGNITIVE_UX_V2 =
+    cognitiveUxProjection;
+
+  const cognitiveUxViewModel =
+    typeof buildClinicalCognitiveUxViewModel ===
+    "function"
+      ? buildClinicalCognitiveUxViewModel(
+          cognitiveUxProjection
+        )
+      : null;
+
+
+  const patientSelectionById =
+    buildClinicalCognitivePatientSelectionById(
+      cognitiveUxViewModel
+    );
+
+
+  updateSelectedClinicalCognitivePatientMessagesV2(
+    cognitiveUxViewModel,
+    patientSelectionById,
+    activePathologies
+  );
+
+
+  const cognitiveUxHtml =
+    typeof renderClinicalCognitiveUxHtml ===
+    "function"
+      ? renderClinicalCognitiveUxHtml(
+          cognitiveUxViewModel,
+          {
+            isQuickMode,
+            activePathologies,
+            patientSelectionById,
+            patientSelectionMode:
+              clinicalCognitivePatientSelectionMode,
+            patientDocumentDestination:
+              clinicalCognitivePatientDocumentDestination,
+            showAllClinicalSituations
+          }
+        )
+      : null;
+
+
+  window.PAP_CLINICAL_COGNITIVE_VIEW_MODEL_V2 =
+    cognitiveUxViewModel;
+
+  window.PAP_CLINICAL_COGNITIVE_CLINICIAN_MESSAGES_V2 =
+    typeof
+      buildClinicalCognitiveClinicianMessages ===
+    "function"
+      ? buildClinicalCognitiveClinicianMessages(
+          cognitiveUxViewModel,
+          activePathologies
+        )
+      : {
+          sections: [],
+          itemIds: [],
+          availablePathologyIds: []
+        };
+
+  window.PAP_CLINICAL_COGNITIVE_HTML_V2 =
+    cognitiveUxHtml;
+
+  const experimentalContainer =
+    document.getElementById(
+      "clinicalCognitiveExperimentalV2"
+    );
+
+  if (experimentalContainer) {
+
+    const generalPreviewEnabled =
+      ENABLE_CLINICAL_COGNITIVE_UX_PREVIEW ===
+      true;
+
+    const clinicianMessagesPreviewEnabled =
+      ENABLE_CLINICIAN_MESSAGES_PREVIEW_V2 ===
+      true;
+
+    let experimentalHtml = "";
+
+    if (
+      clinicianMessagesPreviewEnabled &&
+      typeof
+        renderClinicalCognitiveClinicianMessagesPreviewHtml ===
+      "function"
+    ) {
+      experimentalHtml =
+        renderClinicalCognitiveClinicianMessagesPreviewHtml(
+          window
+            .PAP_CLINICAL_COGNITIVE_CLINICIAN_MESSAGES_V2
+        );
+    } else if (generalPreviewEnabled) {
+
+      const clinicianHtml =
+        cognitiveUxHtml?.clinicianHtml || "";
+
+      const patientHtml =
+        cognitiveUxHtml?.patientHtml || "";
+
+      const referenceHtml =
+        cognitiveUxHtml?.referenceHtml || "";
+
+      experimentalHtml = `
+        <div class="pap-cognitive-ux-experimental">
+
+          <div class="pap-cognitive-ux-preview-title">
+            Aperçu expérimental — nouvelle aide cognitive
+          </div>
+
+          ${clinicianHtml}
+          ${patientHtml}
+          ${referenceHtml}
+
+        </div>
+      `;
+    }
+
+    const previewEnabled =
+      Boolean(experimentalHtml);
+
+    experimentalContainer.innerHTML =
+      experimentalHtml;
+
+    experimentalContainer.hidden =
+      !previewEnabled;
+
+    experimentalContainer.setAttribute(
+      "aria-hidden",
+      previewEnabled
+        ? "false"
+        : "true"
+    );
+  }
+
+  const safetyItems =
+    clinicalContextV2?.safety || [];
+
+  const prescriptionItems =
+    clinicalContextV2
+      ?.prescriptionGuidance || [];
+
+  const patientItems =
+    clinicalContextV2
+      ?.patientInformation || [];
+
+  const splitPreviewEnabled =
+    ENABLE_CLINICAL_COGNITIVE_UX_SPLIT_PREVIEW ===
+    true;
+
+  if (splitPreviewEnabled) {
+
+    const clinicianSectionHtmlById =
+      cognitiveUxHtml
+        ?.clinicianSectionHtmlById || {};
+
+    const sectionHtmlById = {
+      general:
+        clinicianSectionHtmlById.general || "",
+
+      endurance:
+        clinicianSectionHtmlById.endurance || "",
+
+      strength:
+        clinicianSectionHtmlById.strength || "",
+
+      otherActivity:
+        clinicianSectionHtmlById.otherActivity || "",
+
+      orientation:
+        clinicianSectionHtmlById.orientation || ""
+    };
+
+    function renderClinicalSectionInto(
+      container,
+      html
+    ) {
+      if (!container) {
+        return false;
+      }
+
+      container.innerHTML = html || "";
+
+      container.style.display =
+        html
+          ? "block"
+          : "none";
+
+      return true;
+    }
+
+    const patientHtml =
+      cognitiveUxHtml?.patientHtml || "";
+
+    const referenceHtml =
+      cognitiveUxHtml?.referenceHtml || "";
+
+    const clinicalSituationsToggleHtml =
+      buildClinicalSituationsToggleHtml(
+        cognitiveUxViewModel
+      );
+
+    renderClinicalSituationsFloatingToggleV2(
+      clinicalSituationsToggleHtml
+    );
+
+    safetyContainer.innerHTML = "";
+    safetyContainer.style.display = "none";
+
+    const generalContentHtml =
+      sectionHtmlById.general;
+
+    const generalRenderedLocally =
+      renderClinicalSectionInto(
+        prescriptionGeneralContainer,
+        generalContentHtml
+      );
+
+    const enduranceRenderedLocally =
+      renderClinicalSectionInto(
+        enduranceContainer,
+        sectionHtmlById.endurance
+      );
+
+    const strengthRenderedLocally =
+      renderClinicalSectionInto(
+        strengthContainer,
+        sectionHtmlById.strength
+      );
+
+    const otherActivityRenderedLocally =
+      renderClinicalSectionInto(
+        otherActivityContainer,
+        sectionHtmlById.otherActivity
+      );
+
+    const orientationRenderedLocally =
+      renderClinicalSectionInto(
+        orientationContainer,
+        sectionHtmlById.orientation
+      );
+
+    const fallbackPrescriptionHtml = [
+      generalRenderedLocally
+        ? ""
+        : generalContentHtml,
+
+      enduranceRenderedLocally
+        ? ""
+        : sectionHtmlById.endurance,
+
+      strengthRenderedLocally
+        ? ""
+        : sectionHtmlById.strength,
+
+      otherActivityRenderedLocally
+        ? ""
+        : sectionHtmlById.otherActivity,
+
+      orientationRenderedLocally
+        ? ""
+        : sectionHtmlById.orientation
+    ]
+      .filter(Boolean)
+      .join("");
+
+    prescriptionContainer.innerHTML =
+      fallbackPrescriptionHtml;
+
+    prescriptionContainer.style.display =
+      fallbackPrescriptionHtml
+        ? "block"
+        : "none";
+
+    patientContainer.innerHTML =
+      patientHtml;
+
+    patientContainer.style.display =
+      patientHtml
+        ? "block"
+        : "none";
+
+    referenceContainer.innerHTML =
+      referenceHtml;
+
+    referenceContainer.style.display =
+      referenceHtml
+        ? "block"
+        : "none";
+
+    return;
+  }
+
+  referenceContainer.innerHTML = "";
+  referenceContainer.style.display = "none";
+
+
+// ==========================================================
+// 1. SÉCURITÉ / CONTRE-INDICATIONS
+//
+// Prototype 7A-3 :
+// le bloc supérieur v2 n'est pas affiché.
+// Le rendu legacy "Contre-indications / limitations"
+// reste la référence visible à ce stade.
+// ==========================================================
+
+safetyContainer.innerHTML = "";
+safetyContainer.style.display = "none";
+
+
+  // ==========================================================
+  // 2. ADAPTER LA PRESCRIPTION
+  // ==========================================================
+
+  if (
+    prescriptionItems.length === 0
+  ) {
+
+    prescriptionContainer.innerHTML =
+      "";
+
+    prescriptionContainer.style.display =
+      "none";
+
+  } else {
+
+    const prescriptionHtml =
+      prescriptionItems
+        .map(item => {
+
+          const message =
+  item?.messages?.clinician;
+
+if (!message) {
+  return "";
+}
+
+
+const originBadges =
+  buildClinicalCognitivePathologyBadges(
+    item,
+    activePathologies
+  );
+
+
+const messageHtml =
+  buildClinicalCognitiveMessageHtml(
+    item,
+    message
+  );
+
+
+return `
+  <li style="margin:5px 0;">
+    <span>
+      ${messageHtml}
+    </span>
+    ${originBadges}
+  </li>
 `;
-    
-initCRCModeToggle();
-updateResourceSelection();
+
+        })
+        .filter(Boolean)
+        .join("");
+
+
+    prescriptionContainer.innerHTML = `
+      <div style="
+        padding:12px 14px;
+        border:1px solid #bfdbfe;
+        border-left:4px solid #2563eb;
+        border-radius:10px;
+        background:#eff6ff;
+        font-size:0.92rem;
+        line-height:1.45;
+      ">
+
+        <strong style="
+          display:block;
+          margin-bottom:8px;
+          font-size:1.02rem;
+          color:#1e3a8a;
+        ">
+          🎯 Adapter la prescription
+        </strong>
+
+        <ul style="
+          margin:0 0 0 18px;
+          padding:0;
+        ">
+          ${prescriptionHtml}
+        </ul>
+
+      </div>
+    `;
+
+    prescriptionContainer.style.display =
+      "block";
+  }
+
+
+  // ==========================================================
+  // 3. INFORMATIONS À TRANSMETTRE
+  // ==========================================================
+
+  if (patientItems.length === 0) {
+
+    patientContainer.innerHTML = "";
+    patientContainer.style.display =
+      "none";
+
+  } else {
+
+    const patientHtml =
+      patientItems
+        .map(item => {
+
+          const message =
+            item?.messages?.patient;
+
+          if (!message) {
+            return "";
+          }
+
+          const isDefaultSelected =
+            item
+              ?.selection
+              ?.defaultSelected === true;
+
+const originBadges =
+  buildClinicalCognitivePathologyBadges(
+    item,
+    activePathologies
+  );
+
+return `
+  <label class="pap-cognitive-patient-item" style="
+    display:flex;
+    align-items:flex-start;
+    gap:6px;
+    width:100%;
+    box-sizing:border-box;
+    margin:0;
+    padding:3px 0;
+    line-height:1.25;
+  ">
+
+    <input
+      type="checkbox"
+      ${isDefaultSelected ? "checked" : ""}
+      disabled
+      style="
+        flex:0 0 auto;
+        margin:2px 0 0 0;
+      "
+    >
+
+    <span style="
+      flex:1 1 auto;
+      min-width:0;
+      display:block;
+      white-space:normal;
+      overflow-wrap:anywhere;
+    ">
+      ${escapeClinicalCognitiveHtml(message)}
+      ${originBadges}
+    </span>
+
+  </label>
+`;
+        })
+        .filter(Boolean)
+        .join("");
+
+
+    patientContainer.innerHTML = `
+      <div style="
+        padding:12px 14px;
+        border:1px solid #bbf7d0;
+        border-left:4px solid #16a34a;
+        border-radius:10px;
+        background:#f0fdf4;
+        font-size:0.92rem;
+        line-height:1.45;
+      ">
+
+        <strong style="
+          display:block;
+          margin-bottom:6px;
+          font-size:1.02rem;
+          color:#166534;
+        ">
+          💬 Informations à transmettre
+        </strong>
+
+        <div style="
+          margin-bottom:8px;
+          color:#4b5563;
+          font-size:0.86rem;
+        ">
+          Prototype visuel — les cases reflètent
+          les sélections par défaut mais ne modifient
+          pas encore les documents de sortie.
+        </div>
+
+        ${patientHtml}
+
+      </div>
+    `;
+
+    patientContainer.style.display =
+      "block";
+  }
+}
+
+function updatePathoRules() {
+
+  /*
+   * Point d’entrée conservé pour les changements
+   * de pathologies.
+   *
+   * Le rendu documentaire et les sélections patient
+   * reposent désormais uniquement sur V2.
+   */
+  renderClinicalCognitiveAidV2();
+  updateResourceSelection();
 }
 
 const resourceSelectionState = new Map();
@@ -6606,24 +8188,6 @@ ${data.contraintes.map((c, index) =>
 crContainer.innerHTML = "";
 }
 
-function copySelectedCRC(){
-  const selected = document.querySelectorAll(".crc-item:checked");
-  let text = "";
-  selected.forEach(el => text += "- " + el.value + "\\n");
-  navigator.clipboard.writeText(text);
-}
-
-function copyAllCRC(){
-  const selectedPatho = document.querySelectorAll(".patho:checked");
-  let text = "";
-  selectedPatho.forEach(el => {
-    const data = PATHO_DATA[el.value];
-    if (!data) return;
-    data.crc.forEach(c => text += "- " + c + "\\n");
-  });
-  navigator.clipboard.writeText(text);
-}    
-
 const consultationForm =
   document.getElementById("consultationForm");
 
@@ -6723,7 +8287,6 @@ function initBPCO() {
 }
 initHandicap();
 initActivitePhysique();
-initCRCModeToggle();
 initMedicationApaPanel();
 initPhysicalTestsPanel();
 
@@ -6743,6 +8306,12 @@ const orientationToggle =
 const orientationSubgroup =
   document.getElementById("orientation_ap_subgroup");
 
+const orientationApaToggleButton =
+  document.getElementById("orientationApaToggleButton");
+
+const orientationApaStatusSummary =
+  document.getElementById("orientationApaStatusSummary");
+
 if (orientationToggle && orientationSubgroup) {
 
   orientationSubgroup.style.display =
@@ -6750,15 +8319,78 @@ if (orientationToggle && orientationSubgroup) {
     ? "block"
     : "none";
 
-  orientationToggle.addEventListener("change", function() {
+orientationToggle.addEventListener("change", function() {
 
-    orientationSubgroup.style.display =
-      orientationToggle.checked
-        ? "block"
-        : "none";
+  const isOpen = orientationToggle.checked;
 
-  });
+  orientationSubgroup.style.display =
+    isOpen
+      ? "block"
+      : "none";
 
+  if (orientationApaToggleButton) {
+    orientationApaToggleButton.textContent =
+      isOpen ? "▾ Masquer" : "▸ Compléter";
+
+    orientationApaToggleButton.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+  }
+
+updateOrientationSummary();
+
+});
+
+}
+
+if (orientationApaToggleButton) {
+
+  orientationApaToggleButton.addEventListener(
+    "click",
+    function() {
+
+      const isCurrentlyOpen =
+        orientationSubgroup.style.display === "block";
+
+      if (isCurrentlyOpen) {
+
+        orientationSubgroup.style.display = "none";
+
+        orientationApaToggleButton.textContent =
+          "▸ Compléter";
+
+        orientationApaToggleButton.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+        return;
+      }
+
+      if (!orientationToggle.checked) {
+
+        orientationToggle.checked = true;
+
+        orientationToggle.dispatchEvent(
+          new Event("change", { bubbles: true })
+        );
+
+        return;
+      }
+
+      orientationSubgroup.style.display = "block";
+
+      orientationApaToggleButton.textContent =
+        "▾ Masquer";
+
+      orientationApaToggleButton.setAttribute(
+        "aria-expanded",
+        "true"
+      );
+
+    }
+  );
 }
 
 document
@@ -6837,10 +8469,34 @@ if (bilanBlock) {
       : "none";
 }
 
+updateOrientationSummary();
+
       }
     );
 
   });
+
+const consentementPartageApa =
+  document.getElementById("consentement_partage_apa");
+
+if (consentementPartageApa) {
+  consentementPartageApa.addEventListener(
+    "change",
+    updateOrientationSummary
+  );
+}
+
+const orientationCommentaire =
+  document.querySelector(
+    'textarea[name="orientation_commentaire"]'
+  );
+
+if (orientationCommentaire) {
+  orientationCommentaire.addEventListener(
+    "input",
+    updateOrientationSummary
+  );
+}
 
 document.getElementById("actif-subgroup")?.classList.add("hidden");
 document.getElementById("inactif-subgroup")?.classList.add("hidden");
@@ -6851,111 +8507,6 @@ updateNiveauButtons("clinique");
 document.querySelectorAll(".patho").forEach(el => {
   el.addEventListener("change", updatePathoHelp);
 });    
-}
-    
-function syncCRCModeDisplay() {
-
-  document
-    .querySelectorAll('[id^="crcContainer_"]')
-    .forEach(container => {
-
-      const patho =
-        container.id.replace(
-          "crcContainer_",
-          ""
-        );
-
-      const selected =
-        document.querySelector(
-          `input[name="crc_detail_${patho}"]:checked`
-        )?.value || "detail";
-
-      const simple =
-        container.querySelector(".crc-simple");
-
-      const detail =
-        container.querySelector(".crc-detail");
-
-      if (!simple || !detail) {
-        return;
-      }
-
-      const modeBlock =
-        container.previousElementSibling;
-
-      if (selected === "simple") {
-
-        if (modeBlock) {
-          modeBlock.style.display = "flex";
-        }
-
-        container.style.display = "block";
-        simple.style.display = "block";
-        detail.style.display = "none";
-
-      } else if (selected === "detail") {
-
-        if (modeBlock) {
-          modeBlock.style.display = "flex";
-        }
-
-        container.style.display = "block";
-        simple.style.display = "none";
-        detail.style.display = "block";
-
-      } else if (selected === "none") {
-
-        if (modeBlock) {
-          modeBlock.style.display = "none";
-        }
-
-        container.style.display = "none";
-      }
-
-    });
-}
-
-function initCRCModeToggle() {
-
-  // Synchronisation visuelle à chaque reconstruction du bloc pathologies
-  syncCRCModeDisplay();
-
-  // Listener global attaché une seule fois
-  if (window._crcModeToggleInitialized) {
-    return;
-  }
-
-  window._crcModeToggleInitialized = true;
-
-  document.addEventListener("change", function(e) {
-
-    const isDetailModeChange =
-      e.target.name &&
-      e.target.name.startsWith("crc_detail_");
-
-    if (isDetailModeChange) {
-      syncCRCModeDisplay();
-    }
-
-    const isRelevantChange =
-      e.target.classList.contains("patho") ||
-      e.target.classList.contains("crc-item") ||
-      isDetailModeChange ||
-      (
-        e.target.name &&
-        e.target.name.startsWith("crc_mode_")
-      );
-
-    if (isRelevantChange) {
-
-      if (typeof renderActiveMode === "function") {
-        renderActiveMode();
-      }
-
-    }
-
-  });
-
 }
     
 /* =====================================
@@ -7716,36 +9267,7 @@ if (container) {
 /* =====================================
 6. GENERATION CRC / RENDU =============
 ===================================== */
-function getSelectedCRC(){
-
-  const detailMode = document.querySelector('input[name="crc_detail"]:checked')?.value;
-
-  let values = [];
-
-  if (detailMode === "simple") {
-
-    // 🔹 on prend tous les éléments des pathologies cochées
-    const selectedPathos = document.querySelectorAll('.patho:checked');
-
-    selectedPathos.forEach(p => {
-      const data = PATHO_DATA[p.value];
-      if (data && data.crc) {
-        values = values.concat(data.crc);
-      }
-    });
-
-  } else {
-
-    document.querySelectorAll('.crc-item:checked').forEach(el => {
-      values.push(el.value);
-    });
-
-  }
-
-  return values;
-}
-    
-    function handleGenerate(e, options = {}) {
+function handleGenerate(e, options = {}) {
 
   e.preventDefault();
   e.stopPropagation();
@@ -8093,16 +9615,31 @@ function buildContextRecommendationsBloc(
     patientMessages
       .map(item => {
 
+        const cleanMessage =
+          String(
+            item?.message || ""
+          )
+            .trim()
+            .replace(
+              /[.!?;:,]+$/,
+              ""
+            )
+            .trim();
+
+        if (!cleanMessage) {
+          return "";
+        }
+
         const label =
-          item.sourceLabel
-            ? ` (${item.sourceLabel})`
+          item?.sourceLabel
+            ? ` (${String(
+                item.sourceLabel
+              ).trim()})`
             : "";
 
-        return item.message.replace(
-          /\.$/,
-          `${label}.`
-        );
+        return `${cleanMessage}${label}`;
       })
+      .filter(Boolean)
       .filter((message, index, array) =>
         array.indexOf(message) === index
       );
@@ -8115,7 +9652,13 @@ function buildContextRecommendationsBloc(
     messages.map(message => {
 
       const clean =
-        message.replace(/\.$/, "");
+        String(message || "")
+          .trim()
+          .replace(
+            /[.!?;:,]+$/,
+            ""
+          )
+          .trim();
 
       return clean.charAt(0).toLowerCase()
         + clean.slice(1);
@@ -8168,33 +9711,180 @@ function getPatientPathologyShortLabel(pathologyId) {
 function buildCRCPathoBloc(
   mode = "long",
   clinicalContext = null,
-  clinicalModel = null
+  clinicalModel = null,
+  options = {}
 ) {
 
-  const selectedPathos = Array.from(document.querySelectorAll(".patho:checked"));
+  const excludedPathologyIds =
+    new Set(
+      Array.isArray(
+        options?.excludePathologyIds
+      )
+        ? options.excludePathologyIds
+        : []
+    );
+
+  const selectedPathos =
+    Array.from(
+      document.querySelectorAll(
+        ".patho:checked"
+      )
+    ).filter(pathologyInput => {
+
+      if (mode !== "patient") {
+        return true;
+      }
+
+      return !excludedPathologyIds.has(
+        pathologyInput.value
+      );
+
+    });
+
+  const selectedPatientMessagesV2 =
+    window.PAP_SELECTED_PATIENT_MESSAGES_V2 &&
+    typeof window.PAP_SELECTED_PATIENT_MESSAGES_V2 ===
+      "object"
+      ? window.PAP_SELECTED_PATIENT_MESSAGES_V2
+      : {
+          groups: [],
+          selectedItemIds: [],
+          availablePathologyIds: []
+        };
+
+  const v2AvailablePathologyIds =
+    new Set(
+      Array.isArray(
+        selectedPatientMessagesV2
+          .availablePathologyIds
+      )
+        ? selectedPatientMessagesV2
+            .availablePathologyIds
+            .map(pathologyId =>
+              String(pathologyId || "").trim()
+            )
+            .filter(Boolean)
+        : []
+    );
+
+  const v2Groups =
+    Array.isArray(
+      selectedPatientMessagesV2.groups
+    )
+      ? selectedPatientMessagesV2.groups
+      : [];
 
   let grouped = {};
 
   selectedPathos.forEach(p => {
 
-    const container = document.getElementById(`crcContainer_${p.value}`);
-    if (!container) return;
+    const pathologyId =
+      String(p.value || "").trim();
 
-    const detailMode = document.querySelector(`input[name="crc_detail_${p.value}"]:checked`)?.value;
+    /*
+     * La version patient possède déjà son propre branchement V2.
+     * Ce branchement concerne uniquement les trois CRC médecin.
+     */
+    const usePatientMessagesV2 =
+      mode !== "patient" &&
+      v2AvailablePathologyIds.has(
+        pathologyId
+      );
 
-    let items = [];
+    if (usePatientMessagesV2) {
 
-    if (detailMode === "detail") {
-      items = Array.from(container.querySelectorAll(".crc-item:checked")).map(el => el.value);
-    } else {
-      items = PATHO_DATA[p.value]?.crc || [];
+      const v2Group =
+        v2Groups.find(group =>
+          String(
+            group?.pathologyId || ""
+          ).trim() === pathologyId
+        );
+
+      const items =
+        Array.isArray(v2Group?.items)
+          ? v2Group.items
+              .map(item =>
+                String(
+                  item?.message || ""
+                )
+                  .trim()
+                  .replace(
+                    /[.!?;:,\s]+$/,
+                    ""
+                  )
+                  .trim()
+              )
+              .filter(Boolean)
+          : [];
+
+      const full =
+        PATHO_DATA[pathologyId]?.titre ||
+        pathologyId;
+
+      const short =
+        getPatientPathologyShortLabel(
+          pathologyId
+        );
+
+      grouped[pathologyId] = {
+        items,
+        full,
+        short
+      };
+
+      return;
     }
 
-    // 🔹 LABEL
-    const full = PATHO_DATA[p.value]?.titre || p.value;
-    const short = getPatientPathologyShortLabel(p.value);
+    /*
+     * Fallback transitoire de données :
+     * uniquement pour les pathologies non couvertes par V2.
+     *
+     * Aucun DOM caché n’est nécessaire.
+     */
+    const legacyPathologyData =
+      PATHO_DATA[pathologyId];
 
-    grouped[p.value] = {
+    if (!legacyPathologyData) {
+      return;
+    }
+
+    const defaultItems =
+      Array.isArray(
+        legacyPathologyData.crc_default
+      )
+        ? legacyPathologyData.crc_default
+            .map(item =>
+              String(item || "").trim()
+            )
+            .filter(Boolean)
+        : [];
+
+    const allItems =
+      Array.isArray(
+        legacyPathologyData.crc
+      )
+        ? legacyPathologyData.crc
+            .map(item =>
+              String(item || "").trim()
+            )
+            .filter(Boolean)
+        : [];
+
+    const items =
+      defaultItems.length > 0
+        ? defaultItems
+        : allItems;
+
+    const full =
+      legacyPathologyData.titre ||
+      pathologyId;
+
+    const short =
+      getPatientPathologyShortLabel(
+        pathologyId
+      );
+
+    grouped[pathologyId] = {
       items,
       full,
       short
@@ -8930,10 +10620,15 @@ const decisionBloc =
     clinicalContext
   );
 const prescriptionBloc = buildPrescription(model);
+const medicalClinicalContextV2 =
+  buildSelectedPatientMessagesMedicalClinicalContextV2(
+    clinicalContext
+  );
+
 const crcPathoBloc =
   buildCRCPathoBloc(
     "long",
-    clinicalContext,
+    medicalClinicalContextV2,
     model
   );
 
@@ -9035,12 +10730,17 @@ ${renderPhysicianSignature()}
   const rcvBloc = buildRCV(model);
   const decisionBloc = buildDecisionBloc(model);
   const prescriptionBloc = buildPrescription(model);
+  const medicalClinicalContextV2 =
+    buildSelectedPatientMessagesMedicalClinicalContextV2(
+      clinicalContext
+    );
+
   const crcPathoBloc =
-  buildCRCPathoBloc(
-    "paragraph",
-    clinicalContext,
-    model
-  );   
+    buildCRCPathoBloc(
+      "paragraph",
+      medicalClinicalContextV2,
+      model
+    );
  
   const traitementsBloc = buildTraitementsBloc();
   const objectifsBloc = buildObjectivesBlock(model);
@@ -9098,10 +10798,15 @@ function renderMedicalRecord(
   const objectifsBloc = buildObjectivesBlock(model);
   const objectifsCount = getObjectivesCount(model);
   const prescriptionBloc = buildPrescription(model, clinicalContext) || "";
+  const medicalClinicalContextV2 =
+    buildSelectedPatientMessagesMedicalClinicalContextV2(
+      clinicalContext
+    );
+
 const crcPathoBloc =
   buildCRCPathoBloc(
     "medical",
-    clinicalContext,
+    medicalClinicalContextV2,
     model
   ) || "";
 
@@ -9592,6 +11297,342 @@ function buildOrdonnanceQuickAccessBlock(
   `;
 }
 
+function buildSelectedPatientMessagesDocumentBlockV2(
+  selectedPatientMessages
+) {
+
+  if (
+    ENABLE_SELECTED_PATIENT_MESSAGES_DOCUMENT_V2 !==
+    true
+  ) {
+    return "";
+  }
+
+  const groups =
+    Array.isArray(
+      selectedPatientMessages?.groups
+    )
+      ? selectedPatientMessages.groups
+      : [];
+
+  const groupsHtml =
+    groups
+      .map(group => {
+
+        const pathologyId =
+          String(
+            group?.pathologyId || ""
+          ).trim();
+
+        const pathologyLabel =
+          typeof getPatientPathologyShortLabel ===
+          "function"
+            ? getPatientPathologyShortLabel(
+                pathologyId
+              )
+            : pathologyId;
+
+        const items =
+          Array.isArray(group?.items)
+            ? group.items
+            : [];
+
+        const itemsHtml =
+          items
+            .map(item => {
+
+              const message =
+                String(
+                  item?.message || ""
+                ).trim();
+
+              if (!message) {
+                return "";
+              }
+
+              return `
+<li>
+  ${escapeSelectedPatientMessagesPreviewHtml(
+    message
+  )}
+</li>
+              `;
+
+            })
+            .filter(Boolean)
+            .join("");
+
+        if (!itemsHtml) {
+          return "";
+        }
+
+        return `
+<div
+  data-patient-messages-v2-pathology="${escapeSelectedPatientMessagesPreviewHtml(
+    pathologyId
+  )}"
+  style="
+    margin-top:8px;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  "
+>
+  <strong>
+    ${escapeSelectedPatientMessagesPreviewHtml(
+      pathologyLabel
+    )} :
+  </strong>
+
+  <ul style="margin-top:5px;">
+    ${itemsHtml}
+  </ul>
+</div>
+        `;
+
+      })
+      .filter(Boolean)
+      .join("");
+
+  if (!groupsHtml) {
+    return "";
+  }
+
+  return `
+<div
+  data-patient-messages-document-v2="true"
+  style="
+    margin-top:12px;
+    padding:10px 12px;
+    border:1px solid #d9d9d9;
+    border-radius:6px;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  "
+>
+    ${groupsHtml}
+</div>
+  `;
+}
+
+function buildSelectedPatientMessagesClinicalContextV2(
+  clinicalContext
+) {
+
+  const baseClinicalContext =
+    clinicalContext &&
+    typeof clinicalContext === "object"
+      ? clinicalContext
+      : {};
+
+  const selectedPatientMessagesV2 =
+    window
+      .PAP_SELECTED_PATIENT_MESSAGES_V2 || {
+        groups: [],
+        selectedItemIds: [],
+        availablePathologyIds: []
+      };
+
+  const groups =
+    Array.isArray(
+      selectedPatientMessagesV2?.groups
+    )
+      ? selectedPatientMessagesV2.groups
+      : [];
+
+  const patientMessages =
+    groups.flatMap(group => {
+
+      const pathologyId =
+        String(
+          group?.pathologyId || ""
+        ).trim();
+
+      const pathologyLabel =
+        typeof getPatientPathologyShortLabel ===
+        "function"
+          ? getPatientPathologyShortLabel(
+              pathologyId
+            )
+          : pathologyId;
+
+      const items =
+        Array.isArray(group?.items)
+          ? group.items.filter(item =>
+              Boolean(
+                String(
+                  item?.message || ""
+                ).trim()
+              )
+            )
+          : [];
+
+      return items.map(
+        function(item, itemIndex) {
+
+          const isLastItemInGroup =
+            itemIndex === items.length - 1;
+
+          return {
+            ...item,
+            message:
+              String(
+                item?.message || ""
+              ).trim(),
+            sourceLabel:
+              isLastItemInGroup
+                ? pathologyLabel
+                : ""
+          };
+        }
+      );
+    });
+
+  return {
+    ...baseClinicalContext,
+    patientMessages
+  };
+}
+
+function buildSelectedPatientMessagesMedicalClinicalContextV2(
+  clinicalContext
+) {
+
+  if (
+    clinicalCognitivePatientDocumentDestination !==
+    "allReportsAndPatient"
+  ) {
+    return {
+      ...(
+        clinicalContext &&
+        typeof clinicalContext === "object"
+          ? clinicalContext
+          : {}
+      ),
+      patientMessages: []
+    };
+  }
+
+  return buildSelectedPatientMessagesClinicalContextV2(
+    clinicalContext
+  );
+}
+
+function buildSelectedPatientMessagesPatientSentenceV2(
+  selectedPatientMessages
+) {
+
+  if (
+    ENABLE_SELECTED_PATIENT_MESSAGES_DOCUMENT_V2 !==
+    true
+  ) {
+    return "";
+  }
+
+  const groups =
+    Array.isArray(
+      selectedPatientMessages?.groups
+    )
+      ? selectedPatientMessages.groups
+      : [];
+
+  const parts =
+    groups
+      .map(group => {
+
+        const pathologyId =
+          String(
+            group?.pathologyId || ""
+          ).trim();
+
+        const pathologyLabel =
+          (
+            typeof getPatientPathologyShortLabel ===
+            "function"
+              ? getPatientPathologyShortLabel(
+                  pathologyId
+                )
+              : pathologyId
+          )
+            .toLowerCase();
+
+        const items =
+          Array.isArray(group?.items)
+            ? group.items
+            : [];
+
+        const messages =
+          items
+            .map(item => {
+
+              const message =
+                String(
+                  item?.message || ""
+                )
+                  .trim()
+                  .replace(
+                    /[.!?;:,\s]+$/,
+                    ""
+                  )
+                  .trim();
+
+              if (!message) {
+                return "";
+              }
+
+              return (
+                message.charAt(0).toLowerCase() +
+                message.slice(1)
+              );
+
+            })
+            .filter(Boolean);
+
+        if (
+          messages.length === 0 ||
+          !pathologyLabel
+        ) {
+          return null;
+        }
+
+        return {
+          text:
+            `${messages.join(", ")} ` +
+            `(${pathologyLabel})`,
+          itemCount: messages.length
+        };
+
+      })
+      .filter(Boolean);
+
+  if (parts.length === 0) {
+    return "";
+  }
+
+  const totalItemCount =
+    parts.reduce(
+      function(total, part) {
+        return total + part.itemCount;
+      },
+      0
+    );
+
+  const probleme =
+    parts.length > 1
+      ? "vos problèmes"
+      : "votre problème";
+
+  const conseil =
+    totalItemCount > 1
+      ? "voici quelques conseils de santé"
+      : "voici un conseil de santé";
+
+  return (
+    `En lien avec ${probleme} de santé, ` +
+    `${conseil} : ` +
+    `${parts.map(part => part.text).join(", ")}.`
+  );
+}
+
 function renderPatientVersion(
   model,
   clinicalContext = null
@@ -9618,11 +11659,17 @@ const prescriptionBloc = buildPrescription({ ...model, context: "patient" })
   .replace("Un travail de renforcement musculaire est conseillé", "Votre médecin vous a prescrit un travail de renforcement musculaire")
   .replace("Un travail de souplesse et de mobilité est proposé", "Votre médecin vous a prescrit un travail de souplesse et de mobilité");
 
+const selectedPatientMessagesV2 =
+  window
+    .PAP_SELECTED_PATIENT_MESSAGES_V2 || {
+      groups: [],
+      selectedItemIds: [],
+      availablePathologyIds: []
+    };
+
 const crcPathoBloc =
-  buildCRCPathoBloc(
-    "patient",
-    clinicalContext,
-    model
+  buildSelectedPatientMessagesPatientSentenceV2(
+    selectedPatientMessagesV2
   );
 
 const patientResourcesBloc =
@@ -11483,9 +13530,10 @@ function closeAPALimitationsPanelAfterReset() {
   const toggleBtn =
     document.getElementById("toggleApaLimitationsPanel");
 
-  if (toggleBtn) {
-    toggleBtn.textContent = "Configurer";
-  }
+if (toggleBtn) {
+  toggleBtn.textContent = "▸ Compléter";
+  toggleBtn.setAttribute("aria-expanded", "false");
+}
 
   const compactText =
     document.getElementById("apaLimitationsCompactText");
@@ -12679,6 +14727,35 @@ const optionalTestDetails =
   }
 }
 
+function updateOrientationSummary() {
+
+  const output =
+    document.getElementById("orientationApaStatusSummary");
+
+  if (!output) return;
+
+  const hasOrientationData =
+    Boolean(
+      document.querySelector(
+        'input[name="orientation_ap"]:checked'
+      ) ||
+      document.getElementById(
+        "consentement_partage_apa"
+      )?.checked ||
+      document.getElementById(
+        "bilan_condition_apa"
+      )?.checked ||
+      document.querySelector(
+        'textarea[name="orientation_commentaire"]'
+      )?.value?.trim()
+    );
+
+  output.textContent =
+    hasOrientationData
+      ? "orientation renseignée"
+      : "Autonomie";
+}
+
 function resetOrientationPanelAfterReset() {
 
   const orientationToggle =
@@ -12708,6 +14785,10 @@ function resetOrientationPanelAfterReset() {
   if (bilanBlock) {
     bilanBlock.style.display = "none";
   }
+
+ if (typeof updateOrientationSummary === "function") {
+  updateOrientationSummary();
+}
 }
 
 function getTM6ReferenceModel() {
@@ -13234,7 +15315,10 @@ const bilanConditionCheckbox =
 if (bilanConditionCheckbox) {
   bilanConditionCheckbox.addEventListener(
     "change",
-    openPhysicalTestsPanelIfBilanRequested
+    function() {
+      openPhysicalTestsPanelIfBilanRequested();
+      updateOrientationSummary();
+    }
   );
 }
 
@@ -14002,7 +16086,21 @@ function initHASListeners() {
 
 document.querySelectorAll('input, textarea').forEach(el => {
 
-  if (el.id === "finalTextOutput") {
+  const isClinicalCognitivePatientControl =
+    el.classList.contains(
+      "pap-cognitive-ux-patient-checkbox"
+    ) ||
+    el.classList.contains(
+      "pap-cognitive-ux-patient-selection-mode-input"
+    ) ||
+    el.classList.contains(
+      "pap-cognitive-ux-patient-document-destination-input"
+    );
+
+  if (
+    el.id === "finalTextOutput" ||
+    isClinicalCognitivePatientControl
+  ) {
     return;
   }
 
@@ -14014,23 +16112,6 @@ document.querySelectorAll('input, textarea').forEach(el => {
   const refreshBtn = document.getElementById("refreshHAS");
   if (refreshBtn) {
     refreshBtn.addEventListener("click", updateHAS);
-  }
-
-  // 🔹 CRC : auto-refresh (UNE SEULE FOIS)
-  if (!window._crcListenerAdded) {
-    document.addEventListener("change", function(e){
-
-      if (
-        e.target.classList.contains("crc-item") ||
-        e.target.name === "crc_detail" ||
-        e.target.name === "crc_mode"
-      ) {
-
-           updateHAS();
-      }
-
-    });
-    window._crcListenerAdded = true;
   }
 
   updatePathoRules();
@@ -14354,8 +16435,13 @@ if (limitationAutreCheckbox) {
 
     apaPanel.hidden = !willOpen;
 
-    toggleApaPanelBtn.textContent =
-      willOpen ? "Masquer" : "Configurer";
+toggleApaPanelBtn.textContent =
+  willOpen ? "▾ Masquer" : "▸ Compléter";
+
+toggleApaPanelBtn.setAttribute(
+  "aria-expanded",
+  String(willOpen)
+);
 
     if (willOpen) {
       document
@@ -14874,14 +16960,6 @@ if (respiratoire) {
 // MODE CONSULTATION RAPIDE / COMPLÈTE
 // Lot 1 : toggle UX uniquement
 // ===============================
-function updatePapPathoRulesDisclosure(isQuickMode) {
-  document
-    .querySelectorAll("#pathoRulesContainer details.pap-patho-rule-details")
-    .forEach(detail => {
-      detail.open = !isQuickMode;
-    });
-}
-
 function updatePapQuickOptionalSummaries() {
 
   // =========================
@@ -15098,15 +17176,30 @@ function initPapConsultationModeToggle() {
   function setPapConsultationMode(mode) {
     const isQuickMode = mode === "quick";
 
-    document.body.classList.toggle("pap-quick-mode", isQuickMode);
+    document.body.classList.toggle(
+      "pap-quick-mode",
+      isQuickMode
+    );
 
-    updatePapPathoRulesDisclosure(isQuickMode);
+    if (
+      typeof updateMedicationApaPanel ===
+      "function"
+    ) {
+      updateMedicationApaPanel();
+    }
 
-    if (typeof updateMedicationApaPanel === "function") {
-     updateMedicationApaPanel();
-   }
+    if (
+      typeof renderClinicalCognitiveAidV2 ===
+      "function"
+    ) {
+      renderClinicalCognitiveAidV2();
+    }
 
-    fullModeBtn.classList.toggle("pap-mode-btn-active", !isQuickMode);
+    fullModeBtn.classList.toggle(
+      "pap-mode-btn-active",
+      !isQuickMode
+    );
+
     quickModeBtn.classList.toggle("pap-mode-btn-active", isQuickMode);
 
     fullModeBtn.setAttribute("aria-pressed", String(!isQuickMode));
@@ -15143,6 +17236,8 @@ initResourceSelectionToggle();
 // 1️⃣ UI DE BASE
 // =====================================
 initUI();
+initClinicalCognitivePatientSelection();
+initClinicalSituationsToggle();
 initPapConsultationModeToggle();
 initPapQuickOptionalBlocks();
 
@@ -15596,7 +17691,34 @@ const isPatient = model.context === "patient";
   Array.isArray(prescriptionModel.activites) &&
   prescriptionModel.activites.length > 0
 ) {
-  return generatePrescriptionCRC(prescriptionModel);
+
+  let prescriptionText =
+    generatePrescriptionCRC(prescriptionModel);
+
+  prescriptionText =
+    isPatient
+      ? prescriptionText.replace(
+          "Une activité physique régulière est prescrite",
+          "Une activité physique régulière vous a été prescrite"
+        )
+      : prescriptionText.replace(
+          "Une activité physique régulière est prescrite",
+          "Une ordonnance d’activité physique a été rédigée"
+        );
+
+  const fichesPromotionRemises =
+    pr.fiches_promotion === "oui";
+
+  if (!fichesPromotionRemises) {
+    return prescriptionText;
+  }
+
+  const fichesPromotionText =
+    isPatient
+      ? "Des fiches de promotion d’activité physique vous ont été remises."
+      : "Des fiches de promotion d’activité physique lui ont été remises.";
+
+  return `${prescriptionText} ${fichesPromotionText}`;
 }
 
   // --- Ordonnance aérobie ---
@@ -15635,82 +17757,65 @@ const isPatient = model.context === "patient";
     );
   }
 
-  // --- Fiches promotion ---
-  if (pr.fiches_promotion === "oui") {
+// --- Fiches promotion ---
+const fichesPromotionRemises =
+  pr.fiches_promotion === "oui";
 
-    documentsRemis.push(
-      "des fiches de promotion d’activité physique"
-    );
+// --- Construction phrase finale ---
+const isPatientOutput =
+  document.querySelector(
+    'input[name="output_type"]:checked'
+  )?.value === "patient";
+
+if (
+  documentsRemis.length > 0 &&
+  fichesPromotionRemises
+) {
+
+  phrases.push(
+    isPatientOutput
+      ? "Une ordonnance et des fiches de promotion d’activité physique vous ont été remises."
+      : "Une ordonnance et des fiches de promotion d’activité physique lui ont été remises."
+  );
+
+} else if (documentsRemis.length > 0) {
+
+  let liste = "";
+
+  if (documentsRemis.length === 1) {
+
+    liste = documentsRemis[0];
+
+  } else if (documentsRemis.length === 2) {
+
+    liste = documentsRemis.join(" et ");
+
+  } else {
+
+    liste =
+      documentsRemis.slice(0, -1).join(", ")
+      + " et "
+      + documentsRemis[documentsRemis.length - 1];
   }
 
-  // --- Construction phrase finale ---
-  if (documentsRemis.length > 0) {
+  const pluriel =
+    documentsRemis.length > 1;
 
-    let liste = "";
+  phrases.push(
+    pluriel
+      ? `Des ordonnances ${liste} lui ont été remises.`
+      : `Une ordonnance ${liste} lui a été remise.`
+  );
 
-    if (documentsRemis.length === 1) {
+} else if (fichesPromotionRemises) {
 
-      liste = documentsRemis[0];
-
-    } else if (documentsRemis.length === 2) {
-
-      liste = documentsRemis.join(" et ");
-
-    } else {
-
-      liste =
-        documentsRemis.slice(0, -1).join(", ")
-        + " et "
-        + documentsRemis[documentsRemis.length - 1];
-    }
-
-    const pluriel = documentsRemis.length > 1;
-
-    phrases.push(
-      pluriel
-        ? `Des ordonnances ${liste} lui ont été remises.`
-        : `Une ordonnance ${liste} lui a été remise.`
-    );
-  }
-const crcElements = getSelectedCRC();
-const crcMode = document.querySelector('input[name="crc_mode"]:checked')?.value;
-const outputType = document.querySelector('input[name="output_type"]:checked')?.value || "medecin";                
-                
-const selectedPathos = document.querySelectorAll('.patho:checked');
-let pathoNames = [];
-
-selectedPathos.forEach(p => {
-  const data = PATHO_DATA[p.value];
-  if (data?.titre) pathoNames.push(data.titre);
-});
-
-if (crcElements.length > 0 && crcMode === "both" && pathoNames.length > 0) {
-
-  const pluriel = pathoNames.length > 1;
-
- let intro = "";
-
-if (isPatient) {
-
-  intro = pluriel
-    ? `Des éléments importants liés à vos pathologies (${pathoNames.join(", ")}) ont été abordés`
-    : `Des éléments importants liés à votre pathologie (${pathoNames[0]}) ont été abordés`;
-
-} else {
-
-  intro = pluriel
-    ? `Les points spécifiques liés à ses pathologies (${pathoNames.join(", ")}) ont été abordés en consultation`
-    : `Les points spécifiques liés à sa pathologie (${pathoNames[0]}) ont été abordés en consultation`;
-
+  phrases.push(
+    isPatientOutput
+      ? "Des fiches de promotion d’activité physique vous ont été remises."
+      : "Des fiches de promotion d’activité physique lui ont été remises."
+  );
 }
 
-  const details = crcElements
-    .map(c => c.charAt(0).toLowerCase() + c.slice(1))
-    .join(", ");
-
-  phrases.push(`${intro} : ${details}.`);
-}
-                
 if (phrases.length === 0) {
   return "Aucune prescription spécifique n’a été formalisée lors de cette consultation.";
 }
@@ -16038,7 +18143,7 @@ const BASE_PATH =
   location.hostname === '127.0.0.1' ||
   location.hostname === 'localhost'
     ? ''
-    : '/PAP-Plateforme';
+    : '/PAP-Plateforme-dev';
 
 navigator.serviceWorker.register(
   `${BASE_PATH}/sw.js`
