@@ -1,153 +1,182 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Politique de confidentialité</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politique de confidentialité – Guide PAP</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 25px;
-            line-height: 1.7;
-            color: #333;
-            background-color: #f9fbff;
-        }
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #222;
+    }
 
-        h1 {
-            color: #2b5fb8;
-            font-size: 2.4rem;
-            margin-bottom: 25px;
-            font-weight: 700;
-        }
+    h1, h2 {
+      color: #005eb8;
+    }
 
-        h2 {
-            color: #2b5fb8;
-            font-size: 1.8rem;
-            margin-top: 35px;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
+    h1 {
+      font-size: 28px;
+    }
 
-        p {
-            font-size: 1.1rem;
-            margin-bottom: 18px;
-        }
+    h2 {
+      font-size: 21px;
+      margin-top: 28px;
+    }
 
-        ul {
-            margin-left: 20px;
-            margin-bottom: 20px;
-        }
-
-        li {
-            font-size: 1.05rem;
-            margin-bottom: 10px;
-        }
-
-        a {
-            color: #2b5fb8;
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding: 20px;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            h2 {
-                font-size: 1.5rem;
-            }
-
-            p, li {
-                font-size: 1rem;
-            }
-        }
-    </style>
+    .update {
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #555;
+    }
+  </style>
 </head>
+
 <body>
 
 <h1>Politique de confidentialité</h1>
 
 <p>
-Cette politique de confidentialité s’applique à l’outil de génération de compte-rendu de consultation accessible depuis :
+Cette politique concerne le module médecin de Guide PAP,
+outil d’aide structurée à la consultation et à la prescription d’activité physique.
+</p>
+
+<h2>1. Données utilisées</h2>
+
+<p>
+Guide PAP peut traiter, pendant la consultation, les informations saisies par le médecin
+et utiles à l’évaluation et à la prescription d’activité physique : informations cliniques,
+antécédents, traitements, facteurs de risque, activité physique, sédentarité, limitations,
+tests fonctionnels, préférences, objectifs et autres éléments utiles à la consultation.
 </p>
 
 <p>
-https://abbe-web.github.io/PAP-Plateforme/medecin/generateur-crc/
+Le nom et le prénom du patient sont facultatifs et peuvent être renseignés lorsque
+l’utilisateur souhaite les faire apparaître dans certains documents de sortie.
 </p>
 
-<h2>1. Données saisies</h2>
-
-<p>L’outil permet de renseigner volontairement des informations liées à une consultation de prescription d’activité physique, pouvant inclure notamment :</p>
-
-<ul>
-    <li>données cliniques générales</li>
-    <li>pathologies et facteurs de risque</li>
-    <li>niveau d’activité physique</li>
-    <li>limitations fonctionnelles</li>
-    <li>objectifs du patient</li>
-    <li>éléments de prescription d’activité physique</li>
-    <li>informations nécessaires à la rédaction du compte-rendu</li>
-</ul>
-
-<h2>2. Traitement des données</h2>
+<h2>2. Finalité</h2>
 
 <p>
-Aucune donnée saisie n’est transmise à un serveur, stockée sur un serveur distant, vendue ou partagée avec des tiers.
-Le traitement est réalisé localement dans votre navigateur.
+Guide PAP aide le médecin à structurer la consultation, à contextualiser des informations
+et recommandations et à préparer des documents de sortie modifiables.
 </p>
 
-<h2>3. Export et partage</h2>
-
 <p>
-Les fonctions d’export, impression, copie ou QR code sont déclenchées uniquement par l’utilisateur.
+Guide PAP ne réalise ni diagnostic, ni prescription automatique, ni décision médicale automatisée.
+Le médecin reste décisionnaire final et peut modifier ou ne pas utiliser les propositions affichées.
 </p>
 
-<h2>4. Cookies</h2>
+<h2>3. Traitement et stockage des données patient</h2>
 
 <p>
-Ce site n’utilise pas de cookies publicitaires.
+Les données cliniques de la consultation sont traitées localement dans l’état courant de l’application.
+</p>
+
+<p>
+Dans le module médecin, Guide PAP n’enregistre pas les données cliniques patient
+dans <code>localStorage</code>, <code>sessionStorage</code> ou IndexedDB
+et ne constitue aucune base de données clinique patient.
+</p>
+
+<p>
+La fonction « Nouvelle consultation » permet de réinitialiser les données de la consultation en cours.
+</p>
+
+<h2>4. Coordonnées professionnelles du médecin</h2>
+
+<p>
+Le médecin peut, s’il le souhaite, enregistrer localement certaines coordonnées professionnelles
+afin de faciliter le préremplissage de ses documents : nom, prénom, spécialité, numéro RPPS,
+adresse professionnelle, téléphone professionnel et adresse électronique professionnelle.
+</p>
+
+<p>
+Ces informations sont alors conservées sur son terminal dans le stockage local du navigateur
+(<code>localStorage</code>). Elles ne sont pas transmises à un serveur par Guide PAP
+et peuvent être supprimées par l’utilisateur.
+</p>
+
+<h2>5. Documents, exports et transmissions</h2>
+
+<p>
+Guide PAP ne transmet pas de données cliniques patient vers un serveur ou un service externe.
+</p>
+
+<p>
+La copie, l’impression, la génération d’un document ou d’un QR code, l’export d’un fichier
+ou l’ouverture d’une messagerie ne sont réalisés qu’à l’initiative de l’utilisateur.
+</p>
+
+<p>
+Selon le document choisi et les informations renseignées, les documents générés par Guide PAP
+peuvent contenir des données relatives au patient, notamment son nom, son prénom ou des
+informations cliniques. Cela peut concerner un compte rendu de consultation, une ordonnance
+d’activité physique ou un plan d’activité physique destiné au patient.
+</p>
+
+<p>
+Les exports contenant des données patient doivent être effectués depuis un poste informatique
+professionnel. Toute copie de travail enregistrée sur ce poste doit être supprimée dès qu’elle
+n’est plus nécessaire à son utilisation.
+</p>
+
+<p>
+Lorsqu’un document ou des informations sont ensuite enregistrés dans le dossier patient informatisé
+ou dans un autre système documentaire, leur conservation relève de ce système et non de Guide PAP.
+</p>
+
+<h2>6. Données techniques liées à l’accès au site</h2>
+
+<p>
+Guide PAP n’affiche pas de publicité et n’utilise pas de cookies à des fins publicitaires.
 </p>
 
 <p>
 Guide PAP est hébergé sur GitHub Pages. Lors de l’accès au site, GitHub peut traiter
-des données techniques de connexion, notamment l’adresse IP.
+certaines données techniques de connexion, notamment l’adresse IP et des informations techniques
+relatives au navigateur ou au terminal.
 Pour en savoir plus, consultez la
 <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>.
 </p>
 
-<h2>5. Finalité</h2>
-
 <p>
-Cet outil constitue une aide rédactionnelle pour les professionnels de santé.
-Il ne remplace pas le jugement médical.
+Ces données techniques sont distinctes des informations cliniques saisies :
+les champs cliniques de Guide PAP ne sont pas transmis à GitHub par l’application.
 </p>
 
-<h2>6. Contact</h2>
+<h2>7. Intelligence artificielle</h2>
 
 <p>
-Pour toute question concernant cet outil :
+Le fonctionnement de Guide PAP ne nécessite pas d’intelligence artificielle.
+Aucune donnée patient saisie dans Guide PAP n’est transmise à ChatGPT
+ou à un autre service d’IA par Guide PAP.
+</p>
+
+<h2>8. Vos droits</h2>
+
+<p>
+Les personnes concernées peuvent exercer les droits prévus par le RGPD,
+selon les conditions applicables au traitement.
 </p>
 
 <p>
-<a href="mailto:antoine.bosquet@aphp.fr?subject=Question%20générateur%20compte-rendu%20consultation%20PAP">
-antoine.bosquet@aphp.fr
-</a>
+Pour toute question concernant Guide PAP ou le traitement des données :
+<br>
+<a href="mailto:antoine.bosquet@aphp.fr">antoine.bosquet@aphp.fr</a>
 </p>
 
 <p>
-Dernière mise à jour : 15 décembre 2026
+Vous pouvez également adresser une réclamation à la
+<a href="https://www.cnil.fr/">Commission nationale de l’informatique et des libertés (CNIL)</a>.
+</p>
+
+<p class="update">
+Dernière mise à jour : 15 décembre 2026.
 </p>
 
 </body>
